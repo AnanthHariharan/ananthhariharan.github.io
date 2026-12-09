@@ -1,10 +1,10 @@
-// Build the homepage index entries.
+// Build the photography and essay indexes.
 //
 // Reads:   public-photos/photos.json   (one entry per photo album)
 //          data/substack.json          (one entry per Substack post)
 // Writes:  the block between <!-- INDEX:START --> and <!-- INDEX:END --> in
-//          index.html   — albums and posts interleaved by date
-//          essays.html  — the posts alone
+//          photographs.html — albums by date
+//          essays.html      — posts by date
 //
 // Run:     node scripts/build-index.mjs            (from the cached feed)
 //          node scripts/build-index.mjs --fetch    (refresh the feed first)
@@ -25,7 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const MANIFEST = path.join(ROOT, "public-photos", "photos.json");
 const POSTS = path.join(ROOT, "data", "substack.json");
-const HOME = path.join(ROOT, "index.html");
+const PHOTOGRAPHS = path.join(ROOT, "photographs.html");
 const ESSAYS = path.join(ROOT, "essays.html");
 
 const FEED_URL = "https://ananthhariharan.substack.com/feed";
@@ -181,35 +181,29 @@ ${plates}
         </article>`;
 }
 
-// The `essay` tag distinguishes a post from its neighbours on the mixed
-// homepage index; on the essays page, where every entry is one, it is noise.
-function renderPost(post, { tag }) {
+function renderPost(post) {
   const body =
     post.subtitle && post.subtitle !== post.title
       ? `\n          <p class="cb-body">${escapeHtml(post.subtitle)}</p>`
       : "";
-  const tagged = tag
-    ? `\n          <div class="cb-tags">\n            <span class="tag tag-outline">essay</span>\n          </div>`
-    : "";
-
   return `        <article class="cb-entry">
-          <h3><a href="${escapeHtml(post.url)}" target="_blank" rel="noopener">${escapeHtml(post.title)}</a></h3>${body}${tagged}
+          <h3><a href="${escapeHtml(post.url)}" target="_blank" rel="noopener">${escapeHtml(post.title)}</a></h3>${body}
         </article>`;
 }
 
-function renderEntry(entry, isFirst, opts = { tag: true }) {
+function renderEntry(entry, isFirst) {
   const rule = `<div class="cb-index-rule${isFirst ? " cb-index-rule--first" : ""}"></div>`;
   const date = `<p class="cb-date${isFirst ? " cb-date--current" : ""}">${entry.label}</p>`;
-  const body = entry.kind === "album" ? renderAlbum(entry) : renderPost(entry, opts);
+  const body = entry.kind === "album" ? renderAlbum(entry) : renderPost(entry);
   return `        ${rule}\n\n        ${date}\n${body}`;
 }
 
-function renderBlock(entries, opts) {
+function renderBlock(entries) {
   if (entries.length === 0) {
     return `        <div class="cb-index-rule cb-index-rule--first"></div>
         <p class="cb-empty">Nothing listed yet.</p>`;
   }
-  return entries.map((e, i) => renderEntry(e, i === 0, opts)).join("\n\n");
+  return entries.map((e, i) => renderEntry(e, i === 0)).join("\n\n");
 }
 
 async function writeBlock(file, block) {
@@ -234,14 +228,14 @@ const posts = (await loadPosts({ refresh })).map((p) => {
   return { kind: "post", sortKey: d, label: dateLabel(d, d), ...p };
 });
 
-const entries = [...albums, ...posts].sort((a, b) => b.sortKey - a.sortKey);
-const byDate = [...posts].sort((a, b) => b.sortKey - a.sortKey);
+albums.sort((a, b) => b.sortKey - a.sortKey);
+posts.sort((a, b) => b.sortKey - a.sortKey);
 
-await writeBlock(HOME, renderBlock(entries, { tag: true }));
-await writeBlock(ESSAYS, renderBlock(byDate, { tag: false }));
+await writeBlock(PHOTOGRAPHS, renderBlock(albums));
+await writeBlock(ESSAYS, renderBlock(posts));
 
 const skipped = new Set(manifest.photos.map((p) => p.album));
 for (const a of albums) skipped.delete(a.name);
-console.log(`index.html: ${entries.length} entries (${albums.length} albums, ${posts.length} posts).`);
+console.log(`photographs.html: ${albums.length} albums.`);
 console.log(`essays.html: ${posts.length} posts.`);
 if (skipped.size) console.log(`skipped (no dated photographs): ${[...skipped].join(", ")}`);
