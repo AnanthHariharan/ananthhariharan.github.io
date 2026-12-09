@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --paper: #faf9f6;
-  --ink: #141414;
-  --navy: #020752;
-  --title-font: "Gill Sans", "Gill Sans MT", var(--body-font);
-  --body-font: "Source Sans 3", "Segoe UI", sans-serif;
+  --ink: #171816;
+  --navy: #171816;
+  --title-font: "IBM Plex Serif", Georgia, serif;
+  --body-font: "IBM Plex Sans", "Segoe UI", sans-serif;
 }
 
 * {
@@ -15,7 +15,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.45 var(--body-font);
+  font: 1rem/1.6 var(--body-font);
 }
 
 a {
@@ -66,8 +66,9 @@ p {
   grid-template-columns: 8.75rem minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 3.5vw, 3.25rem);
-  width: min(75rem, calc(100% - clamp(3rem, 10vw, 12rem)));
-  margin-inline: auto;
+  width: min(85rem, 100%);
+  margin-inline: 0 auto;
+  padding-inline: clamp(1.5rem, 4vw, 4rem);
   padding-block: clamp(4rem, 9vw, 8.5rem) 4rem;
 }
 
@@ -116,14 +117,13 @@ p {
   margin-top: 0.9rem;
 }
 
-.home-intro h1 {
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-}
 
-.home-intro p {
-  max-width: 65ch;
-  margin-top: 0.9rem;
-  font-size: clamp(1.125rem, 1.65vw, 1.45rem);
+
+.home-intro {
+  max-width: 55ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .selections {
@@ -182,7 +182,8 @@ p {
   .home-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.9rem;
-    width: calc(100% - 2.5rem);
+    width: 100%;
+    padding-inline: 1.25rem;
     padding-block: 1.5rem 3rem;
   }
 

@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Code and side projects, dated as they were made." />
+  <meta name="description" content="Projects by Ananth Hariharan." />
   <meta name="author" content="Ananth Hariharan" />
   <title>Projects — Ananth Hariharan</title>
 
   <link rel="canonical" href="https://ananth.hariharan.uk/projects.html" />
 
-  <link rel="icon" href="./assets/images/ah.png" type="image/png" />
-  <link rel="apple-touch-icon" href="./assets/images/ah.png" />
+  <link rel="icon" href="./endless.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./endless.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./assets/css/classical.css" />
   <link rel="stylesheet" href="./assets/css/commonplace.css" />
+  <link rel="stylesheet" href="./assets/css/sections.css" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script src="./assets/js/site.js" defer></script>
 </head>
 
 <body>
@@ -25,46 +28,92 @@
   <div class="cb-page">
 
     <div class="cb-rail">
-      <aside class="cb-sidebar">
-        <img class="cb-portrait" src="./assets/images/portrait-2.png" alt="Portrait sketch of Ananth Hariharan" />
-
-        <div>
-          <p class="cb-name">Ananth Hariharan</p>
-          <p class="cb-standfirst">San Francisco. Founding engineer at Blee. Sanskrit, philosophy, photographs.</p>
-        </div>
-
-        <div class="cb-rule"></div>
-
-        <nav class="cb-nav" aria-label="Primary">
-          <a href="./">Now</a>
-          <a href="./reading.html">Reading list</a>
-          <a href="./photographs.html">Photographs</a>
-          <a href="./essays.html">Essays</a>
-          <a href="./projects.html" aria-current="page">Projects</a>
-          <a href="./cv.html">Curriculum vitae</a>
-        </nav>
-      </aside>
-
-      <nav class="cb-social" aria-label="Elsewhere">
-        <a href="https://www.linkedin.com/in/ananthh/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://scholar.google.com/citations?user=rYv1ta8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://x.com/ananthhar" target="_blank" rel="noopener">Twitter</a>
-        <a href="https://www.instagram.com/ananthhar/" target="_blank" rel="noopener">Instagram</a>
-      </nav>
+      <nav class="directory" aria-label="Primary">
+      <a class="directory-mark" href="./" aria-label="Ananth Hariharan, home">
+        <img src="./endless.png" width="72" height="72" alt="" />
+        <img class="directory-mark-active" src="./endless-ah-new.png" width="72" height="72" alt="" />
+      </a>
+      <ul class="directory-links">
+          <li><a href="./essays.html">Essays</a></li>
+          <li><a href="./research.html">Research</a></li>
+          <li><a href="./books.html">Books</a></li>
+          <li><a href="./projects.html" aria-current="page">Projects</a></li>
+          <li><a href="./photographs.html">Photography</a></li>
+      </ul>
+      <div class="directory-footer">
+        <a href="./cv.html">CV</a>
+        <details class="social-menu">
+          <summary>Dongle</summary>
+          <div class="social-popup" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/ananthh/">LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=rYv1ta8AAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://x.com/ananthhar">Twitter</a>
+            <a href="https://www.instagram.com/ananthhar/">Instagram</a>
+            <a href="mailto:ananthhariharan1@gmail.com">Email</a>
+          </div>
+        </details>
+        <span>©MMXXVI</span>
+      </div>
+    </nav>
     </div>
 
     <main class="cb-main">
       <h1 class="cb-title">Projects</h1>
-      <p class="cb-deck">Code and side projects, dated as they were made.</p>
+<section id="projects" class="section">
+      <div class="container">
 
-      <!-- TODO(owner): entries for this page. Same grammar as the homepage index:
-           a <p class="cb-date"> beside an <article class="cb-entry">, each pair
-           preceded by a <div class="cb-index-rule"></div>. The first rule takes
-           .cb-index-rule--first and the newest date .cb-date--current. -->
-      <div class="cb-index">
-        <div class="cb-index-rule cb-index-rule--first"></div>
-        <p class="cb-empty">Nothing listed yet.</p>
+
+        <div class="prose">
+          <p>
+            Open-source code and side projects from research and hackathons.
+            More on <a class="link" href="https://github.com/AnanthHariharan" target="_blank" rel="noopener">GitHub</a>.
+          </p>
+        </div>
+
+        <ul class="project-grid">
+          <li class="project-card">
+            <a href="https://github.com/AnanthHariharan/Trevi" target="_blank" rel="noopener">
+              <div class="project-tags"><span>Python</span><span>2025</span></div>
+              <h3>Trevi</h3>
+              <p>Meta-learning with hierarchical reinforcement learning to learn reusable skills that compose into long-horizon tasks.</p>
+              <span class="project-meta">github.com/AnanthHariharan/Trevi →</span>
+            </a>
+          </li>
+          <li class="project-card">
+            <a href="https://github.com/AnanthHariharan/RLstats" target="_blank" rel="noopener">
+              <div class="project-tags"><span>Python</span><span>2024</span></div>
+              <h3>RLStats</h3>
+              <p>Statistical tools for evaluating and comparing reinforcement-learning algorithms with proper confidence intervals.</p>
+              <span class="project-meta">github.com/AnanthHariharan/RLstats →</span>
+            </a>
+          </li>
+          <li class="project-card">
+            <a href="https://github.com/balaji-balachandran/Toonify" target="_blank" rel="noopener">
+              <div class="project-tags"><span>C++</span><span>2023</span></div>
+              <h3>Toonify</h3>
+              <p>Image segmentation using SLIC superpixeling to turn photographs into retro-style cartoons.</p>
+              <span class="project-meta">github.com/balaji-balachandran/Toonify →</span>
+            </a>
+          </li>
+          <li class="project-card">
+            <a href="https://github.com/AnanthHariharan/CLOVIS" target="_blank" rel="noopener">
+              <div class="project-tags"><span>Java</span><span>2022</span><span class="award">1st · CodeDay</span></div>
+              <h3>CLOVIS</h3>
+              <p>Text-based app for quarantined patients with symptom matching, a chatbot, and a virtual football simulator. First place, CodeDay.</p>
+              <span class="project-meta">github.com/AnanthHariharan/CLOVIS →</span>
+            </a>
+          </li>
+          <li class="project-card">
+            <a href="https://edconnectnow.org" target="_blank" rel="noopener">
+              <div class="project-tags"><span>HTML / JS</span><span>2022</span><span class="award">2nd · 48in48</span></div>
+              <h3>EdConnect</h3>
+              <p>API-driven web interface for an Atlanta-area educational-access nonprofit. Led the team. Second place, 48in48.</p>
+              <span class="project-meta">edconnectnow.org →</span>
+            </a>
+          </li>
+        </ul>
       </div>
+    </section>
     </main>
 
   </div>

@@ -16,9 +16,9 @@
   --accent:       #C9A961;
   --accent-soft:  rgba(201, 169, 97, 0.18);
 
-  --serif: "Spectral", "Iowan Old Style", "Palatino", Georgia, serif;
-  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: "Libre Caslon Text", "Iowan Old Style", "Palatino", Georgia, serif;
+  --sans:  "Libre Caslon Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:  "Libre Caslon Text", Georgia, serif;
 
   --max:       780px;
 
@@ -38,7 +38,7 @@ button { font: inherit; background: none; border: 0; color: inherit; cursor: poi
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 18px;
   line-height: 1.65;
   font-weight: 400;
@@ -959,3 +959,7 @@ img.brand-mark {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Titles share the site-wide typographic treatment. */
+h1, h2, h3, h4, .pub-title { text-transform: uppercase; font-weight: 700; }
+.display { font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; }

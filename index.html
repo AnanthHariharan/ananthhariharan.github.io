@@ -18,8 +18,10 @@
   <link rel="icon" href="./endless.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/home.css" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script src="./assets/js/site.js" defer></script>
 </head>
 
 <body>
@@ -29,58 +31,37 @@
     <nav class="directory" aria-label="Primary">
       <a class="directory-mark" href="./" aria-label="Ananth Hariharan, home">
         <img src="./endless.png" width="72" height="72" alt="" />
-        <img class="directory-mark-active" src="./endless-ah.png" width="72" height="72" alt="" />
+        <img class="directory-mark-active" src="./endless-ah-new.png" width="72" height="72" alt="" />
       </a>
-
       <ul class="directory-links">
-        <li><a href="./" aria-current="page">Home</a></li>
-        <li><a href="./essays.html">Essays</a></li>
-        <li><a href="./photographs.html">Photography</a></li>
-        <li><a href="./cv.html#projects">Projects</a></li>
-        <li><a href="./special-interests/architecture/">Architecture</a></li>
-        <li><a href="./reading.html">Reading list</a></li>
-        <li class="directory-contact"><a href="./cv.html">CV</a></li>
-        <li><a href="mailto:ananthhariharan1@gmail.com">Email</a></li>
+          <li><a href="./essays.html">Essays</a></li>
+          <li><a href="./research.html">Research</a></li>
+          <li><a href="./books.html">Books</a></li>
+          <li><a href="./projects.html">Projects</a></li>
+          <li><a href="./photographs.html">Photography</a></li>
       </ul>
+      <div class="directory-footer">
+        <a href="./cv.html">CV</a>
+        <details class="social-menu">
+          <summary>Dongle</summary>
+          <div class="social-popup" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/ananthh/">LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=rYv1ta8AAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://x.com/ananthhar">Twitter</a>
+            <a href="https://www.instagram.com/ananthhar/">Instagram</a>
+            <a href="mailto:ananthhariharan1@gmail.com">Email</a>
+          </div>
+        </details>
+        <span>©MMXXVI</span>
+      </div>
     </nav>
 
+    <div class="page-tools" aria-label="Display settings">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button class="language-button" type="button" aria-label="Language selection coming soon" disabled><span aria-hidden="true">🌐︎</span></button>
+    </div>
     <main id="main" tabindex="-1">
-      <header class="home-intro">
-        <h1>Ananth Hariharan</h1>
-        <p>I build AI systems in San Francisco. I write about Sanskrit, philosophy, and history.</p>
-      </header>
-
-      <div class="selections">
-        <section class="selection" aria-labelledby="writing-title">
-          <h2 id="writing-title">Selected Writing</h2>
-          <ul class="selection-list">
-            <li>
-              <h3><a href="https://ananthhariharan.substack.com/p/srautadhikara">Śrautādhikāra</a></h3>
-              <p>Prerequisites of Vedic study and ritual</p>
-            </li>
-            <li>
-              <h3><a href="https://ananthhariharan.substack.com/p/monarchial-governance">Monarchial Governance</a></h3>
-              <p>A discussion on modern monarchy</p>
-            </li>
-          </ul>
-          <a class="selection-more" href="./essays.html">All essays</a>
-        </section>
-
-        <section class="selection" aria-labelledby="work-title">
-          <h2 id="work-title">Selected Work</h2>
-          <ul class="selection-list">
-            <li>
-              <h3><a href="https://arxiv.org/abs/2509.02761">Plan Verification for LLM Agents</a></h3>
-              <p>NeurIPS workshop · 2025</p>
-            </li>
-            <li>
-              <h3><a href="https://arxiv.org/abs/2512.05364">Language Change in Vedic Sanskrit</a></h3>
-              <p>LREC · 2026</p>
-            </li>
-          </ul>
-          <a class="selection-more" href="./cv.html#research">Projects and research</a>
-        </section>
-      </div>
+      <p class="home-intro">I build AI systems in San Francisco. I write about Sanskrit, philosophy, and history.</p>
     </main>
   </div>
 </body>

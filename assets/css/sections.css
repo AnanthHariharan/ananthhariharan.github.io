@@ -1,0 +1,42 @@
+:root {
+  --font-heading: "IBM Plex Serif", Georgia, serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --color-bg: #faf9f6;
+  --color-surface: #faf9f6;
+  --color-text: #141414;
+  --color-accent: #171816;
+}
+
+.cb-page { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+.cb-rail { padding: 4rem clamp(1.5rem, 4vw, 4rem); border: 0; }
+.directory-mark { display: grid; width: 4.5rem; margin-bottom: 1.2rem; }
+.directory-mark img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.directory-mark-active { opacity: 0; }
+.directory-mark:is(:hover, :focus-visible) img:first-child { opacity: 0; }
+.directory-mark:is(:hover, :focus-visible) .directory-mark-active { opacity: 1; }
+.directory-links { display: grid; gap: .63rem; list-style: none; margin: 0; padding: 0; }
+.directory-links a { color: #171816; font: 1.125rem/1.45 var(--font-body); text-decoration: underline; text-underline-offset: .19em; }
+.directory-links a[aria-current="page"] { font-weight: 600; }
+.cb-main { max-width: 70rem; padding: 4rem clamp(1.5rem, 4vw, 4rem) 4rem 0; }
+.cb-title { color: #171816; font-weight: 500; }
+.cb-entry h3, .section h3, .pub-title { font-family: var(--font-heading); }
+.section { margin: 2.5rem 0; }
+.section p { margin: .4rem 0; }
+.timeline, .pub-list, .project-grid { padding: 0; list-style: none; }
+.timeline-item, .pub-list > li, .project-card { margin: 0 0 1.7rem; padding-top: 1.2rem; border-top: 1px solid var(--color-divider); }
+.timeline-when, .role, .pub-venue, .project-tags, .project-meta { color: var(--color-neutral-700); font-size: .9rem; }
+.timeline h3, .project-card h3 { margin: .3rem 0; font-size: 1.25rem; }
+.bullets { padding-left: 1.25rem; }
+.bullets li { margin: .35rem 0; }
+.project-tags span + span { margin-left: .6rem; }
+.project-card a { color: inherit; text-decoration: none; }
+.project-card a:hover h3 { text-decoration: underline; }
+.pub-title { font-size: 1.2rem; font-weight: 600; }
+@media (max-width: 860px) {
+  .cb-page { grid-template-columns: 1fr; }
+  .cb-rail { display: block; position: static; height: auto; padding: 1.5rem 1.25rem 0; }
+  .directory-mark { width: 3.5rem; margin-bottom: .65rem; }
+  .directory-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  .directory-links a { font-size: 1rem; }
+  .cb-main { grid-column: 1; padding: 2rem 1.25rem 3rem; }
+}
