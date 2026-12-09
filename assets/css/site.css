@@ -53,11 +53,21 @@ h1, h2, h3, h4, h5, h6, .pub-title { text-transform: uppercase; font-weight: 700
   font-size: .9rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
 }
+.about-site { max-width: 60ch; line-height: 1.8; }
+.about-site p + p { margin-top: 1.35rem; }
 .page-tools { position: absolute; top: 2rem; right: clamp(1.5rem, 4vw, 4rem); display: flex; gap: .65rem; }
 .page-tools button { border: 0; padding: .25rem; background: transparent; color: var(--sidebar-color); font: 1.5rem/1 Georgia, serif; cursor: pointer; }
 .page-tools button:disabled { opacity: .6; cursor: default; }
 .page-tools button:focus-visible, .directory summary:focus-visible { outline: 2px solid var(--sidebar-color); outline-offset: 4px; }
-html[data-theme="dark"] .directory-mark img:first-child { filter: invert(1); }
+/* Show the matching artwork for the current theme and interaction state. */
+.directory-mark .mark-dark, .directory-mark .mark-hover { display: none; }
+.directory-mark:is(:hover, :focus-visible) .mark-default { display: none; }
+.directory-mark:is(:hover, :focus-visible) .mark-light.mark-hover { display: block; }
+html[data-theme="dark"] .directory-mark .mark-light,
+html[data-theme="dark"] .directory-mark:is(:hover, :focus-visible) .mark-light.mark-hover { display: none; }
+html[data-theme="dark"] .directory-mark .mark-dark.mark-default { display: block; }
+html[data-theme="dark"] .directory-mark:is(:hover, :focus-visible) .mark-dark.mark-default { display: none; }
+html[data-theme="dark"] .directory-mark:is(:hover, :focus-visible) .mark-dark.mark-hover { display: block; }
 .cb-rail .directory { min-height: calc(100vh - 8rem); }
 .cb-main h1, .cb-main h2, .cb-main h3, .pub-title { text-transform: uppercase; font-weight: 700; }
 @media (max-width: 860px) {

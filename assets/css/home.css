@@ -85,18 +85,6 @@ p {
   height: auto;
 }
 
-.directory-mark-active {
-  opacity: 0;
-}
-
-.directory-mark:is(:hover, :focus-visible) img:first-child {
-  opacity: 0;
-}
-
-.directory-mark:is(:hover, :focus-visible) .directory-mark-active {
-  opacity: 1;
-}
-
 .directory-links,
 .selection-list {
   list-style: none;
