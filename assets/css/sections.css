@@ -37,3 +37,39 @@
   .directory-links a { font-size: 1rem; }
   .cb-main { grid-column: 1; padding: 2rem 1.25rem 3rem; }
 }
+
+.section-intro {
+  max-width: 65ch;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.research-list {
+  max-width: 65ch;
+  margin-top: 3rem;
+}
+
+.research-entry + .research-entry {
+  margin-top: 2.75rem;
+}
+
+.research-entry h2 {
+  margin: 0 0 .3rem;
+  font-size: 1.2rem;
+}
+
+.research-entry p {
+  margin: .65rem 0 0;
+  line-height: 1.7;
+}
+
+.research-entry .research-year {
+  margin-top: 0;
+  color: var(--color-neutral-700);
+  font-size: .9rem;
+}
+
+.research-entry .research-topics {
+  color: var(--color-neutral-700);
+  font-size: .9rem;
+}

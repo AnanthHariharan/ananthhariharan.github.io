@@ -1,10 +1,9 @@
-// Build the photography and essay indexes.
+// Build the photography index and optionally refresh the cached Substack feed.
 //
 // Reads:   public-photos/photos.json   (one entry per photo album)
 //          data/substack.json          (one entry per Substack post)
 // Writes:  the block between <!-- INDEX:START --> and <!-- INDEX:END --> in
 //          photographs.html — albums by date
-//          essays.html      — posts by date
 //
 // Run:     node scripts/build-index.mjs            (from the cached feed)
 //          node scripts/build-index.mjs --fetch    (refresh the feed first)
@@ -26,7 +25,6 @@ const ROOT = path.resolve(__dirname, "..");
 const MANIFEST = path.join(ROOT, "public-photos", "photos.json");
 const POSTS = path.join(ROOT, "data", "substack.json");
 const PHOTOGRAPHS = path.join(ROOT, "photographs.html");
-const ESSAYS = path.join(ROOT, "essays.html");
 
 const FEED_URL = "https://ananthhariharan.substack.com/feed";
 
@@ -232,10 +230,9 @@ albums.sort((a, b) => b.sortKey - a.sortKey);
 posts.sort((a, b) => b.sortKey - a.sortKey);
 
 await writeBlock(PHOTOGRAPHS, renderBlock(albums));
-await writeBlock(ESSAYS, renderBlock(posts));
 
 const skipped = new Set(manifest.photos.map((p) => p.album));
 for (const a of albums) skipped.delete(a.name);
 console.log(`photographs.html: ${albums.length} albums.`);
-console.log(`essays.html: ${posts.length} posts.`);
+console.log(`data/substack.json: ${posts.length} cached posts.`);
 if (skipped.size) console.log(`skipped (no dated photographs): ${[...skipped].join(", ")}`);

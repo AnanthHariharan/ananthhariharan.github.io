@@ -23,7 +23,7 @@ html[data-theme="dark"] {
   --color-divider: rgba(238, 234, 224, .24);
 }
 
-h1, h2, h3, h4, h5, h6, .pub-title { text-transform: uppercase; font-weight: 700; }
+h1, h2, h3, h4, h5, h6, .pub-title { text-transform: none; font-weight: 700; }
 
 .home-layout { position: relative; min-height: 100vh; padding-top: 4rem; }
 .directory { display: flex; flex-direction: column; align-items: flex-start; min-height: calc(100vh - 8rem); }
@@ -69,7 +69,7 @@ html[data-theme="dark"] .directory-mark .mark-dark.mark-default { display: block
 html[data-theme="dark"] .directory-mark:is(:hover, :focus-visible) .mark-dark.mark-default { display: none; }
 html[data-theme="dark"] .directory-mark:is(:hover, :focus-visible) .mark-dark.mark-hover { display: block; }
 .cb-rail .directory { min-height: calc(100vh - 8rem); }
-.cb-main h1, .cb-main h2, .cb-main h3, .pub-title { text-transform: uppercase; font-weight: 700; }
+.cb-main h1, .cb-main h2, .cb-main h3, .pub-title { text-transform: none; font-weight: 700; }
 @media (max-width: 860px) {
   .cb-rail .directory { min-height: 0; }
   .cb-rail .directory-footer { flex-direction: row; flex-wrap: wrap; gap: 1rem; padding-top: 1.25rem; }

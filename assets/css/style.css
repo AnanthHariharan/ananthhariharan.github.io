@@ -961,5 +961,5 @@ img.brand-mark {
 }
 
 /* Titles share the site-wide typographic treatment. */
-h1, h2, h3, h4, .pub-title { text-transform: uppercase; font-weight: 700; }
+h1, h2, h3, h4, .pub-title { text-transform: none; font-weight: 700; }
 .display { font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; }
