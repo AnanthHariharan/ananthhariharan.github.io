@@ -60,62 +60,70 @@
     </div>
 
     <main class="cb-main">
-      <h1 class="cb-title">Projects</h1>
-<section id="projects" class="section">
-      <div class="container">
+      <p class="section-intro">Unofficial endeavours to learn about stuff. Sometimes I use them to solve my own problems. They're all open-source so you can too.</p>
 
+      <div class="research-list">
+        <section class="research-entry">
+          <h2>Alaka</h2>
+          <p>Agentic personal finance platform across all your cards and bank accounts. Includes subscription management, investment simulation, and expense classification via Jev. I use this daily.</p>
+          <p class="research-links"><a href="https://github.com/AnanthHariharan/Alaka">GitHub</a> · <a href="https://alaka.hariharan.uk/">Website</a></p>
+          <p class="research-topics">Agentic infra · System One models</p>
+        </section>
 
-        <div class="prose">
-          <p>
-            Open-source code and side projects from research and hackathons.
-            More on <a class="link" href="https://github.com/AnanthHariharan" target="_blank" rel="noopener">GitHub</a>.
-          </p>
-        </div>
+        <section class="research-entry">
+          <h2>Threshold Ramping</h2>
+          <p>KV cache compression via depth-aware pruning schedule. Aim is to create far more efficient models by pruning tokens in deeper layers, as neural networks are less reliant on them. Tested on Llama, Qwen, and Mistral models. Machine Learning Systems class capstone.</p>
+          <p class="research-links"><a href="./Threshold_Ramping.pdf">Paper</a></p>
+          <p class="research-topics">ML systems · Model optimisation · Neural networks</p>
+        </section>
 
-        <ul class="project-grid">
-          <li class="project-card">
-            <a href="https://github.com/AnanthHariharan/Trevi" target="_blank" rel="noopener">
-              <div class="project-tags"><span>Python</span><span>2025</span></div>
-              <h3>Trevi</h3>
-              <p>Meta-learning with hierarchical reinforcement learning to learn reusable skills that compose into long-horizon tasks.</p>
-              <span class="project-meta">github.com/AnanthHariharan/Trevi →</span>
-            </a>
-          </li>
-          <li class="project-card">
-            <a href="https://github.com/AnanthHariharan/RLstats" target="_blank" rel="noopener">
-              <div class="project-tags"><span>Python</span><span>2024</span></div>
-              <h3>RLStats</h3>
-              <p>Statistical tools for evaluating and comparing reinforcement-learning algorithms with proper confidence intervals.</p>
-              <span class="project-meta">github.com/AnanthHariharan/RLstats →</span>
-            </a>
-          </li>
-          <li class="project-card">
-            <a href="https://github.com/balaji-balachandran/Toonify" target="_blank" rel="noopener">
-              <div class="project-tags"><span>C++</span><span>2023</span></div>
-              <h3>Toonify</h3>
-              <p>Image segmentation using SLIC superpixeling to turn photographs into retro-style cartoons.</p>
-              <span class="project-meta">github.com/balaji-balachandran/Toonify →</span>
-            </a>
-          </li>
-          <li class="project-card">
-            <a href="https://github.com/AnanthHariharan/CLOVIS" target="_blank" rel="noopener">
-              <div class="project-tags"><span>Java</span><span>2022</span><span class="award">1st · CodeDay</span></div>
-              <h3>CLOVIS</h3>
-              <p>Text-based app for quarantined patients with symptom matching, a chatbot, and a virtual football simulator. First place, CodeDay.</p>
-              <span class="project-meta">github.com/AnanthHariharan/CLOVIS →</span>
-            </a>
-          </li>
-          <li class="project-card">
-            <a href="https://edconnectnow.org" target="_blank" rel="noopener">
-              <div class="project-tags"><span>HTML / JS</span><span>2022</span><span class="award">2nd · 48in48</span></div>
-              <h3>EdConnect</h3>
-              <p>API-driven web interface for an Atlanta-area educational-access nonprofit. Led the team. Second place, 48in48.</p>
-              <span class="project-meta">edconnectnow.org →</span>
-            </a>
-          </li>
-        </ul>
+        <section class="research-entry">
+          <h2>Febris</h2>
+          <p>Medical diagnosis is essentially a decision tree enhanced by a probability matrix. Simple proof-of-concept chatbot using Infermedica for the probabilities.</p>
+          <p class="research-links"><a href="https://github.com/AnanthHariharan/Febris">GitHub</a></p>
+          <p class="research-topics">Healthcare AI</p>
+        </section>
+
+        <section class="research-entry">
+          <h2>Trevi</h2>
+          <p>Long-horizon task learning technique for RL via fusion of meta-learning (MAML) and hierarchical RL. Includes reference benchmarks and trained on completing checkpoints in a maze.</p>
+          <p class="research-links"><a href="https://github.com/AnanthHariharan/Trevi">GitHub</a></p>
+          <p class="research-topics">Reinforcement learning · Long-horizon tasks</p>
+        </section>
+
+        <section class="research-entry">
+          <h2>RLStats</h2>
+          <p>Python package for rigorous statistical analysis of RL experiments. Includes confidence visualisation and permutation testing for RL algorithms.</p>
+          <p class="research-links"><a href="https://github.com/AnanthHariharan/RLstats">GitHub</a></p>
+          <p class="research-topics">Reinforcement learning</p>
+        </section>
+
+        <section class="research-entry">
+          <h2>TriDENT</h2>
+          <p>Case study on AI-enhanced learning environments with novel proposed framework for optimisation. Machine &amp; Human Learning class capstone.</p>
+          <p class="research-links"><a href="https://arxiv.org/abs/2510.11755">Paper</a></p>
+          <p class="research-topics">AI for learning</p>
+        </section>
+
+        <section class="research-entry">
+          <h2>Toonify</h2>
+          <p>Image segmentation using SLIC superpixeling to turn photographs into retro-style cartoons. Data Structures class capstone.</p>
+          <p class="research-links"><a href="https://github.com/balaji-balachandran/Toonify">GitHub</a></p>
+          <p class="research-topics">Data structures &amp; algorithms</p>
+        </section>
+
+        <section class="research-entry">
+          <h2>CLOVIS</h2>
+          <p>Text-based app for quarantined patients with symptom matching, a chatbot, and a virtual football game simulator. First place at CodeDay.</p>
+          <p class="research-links"><a href="https://github.com/AnanthHariharan/CLOVIS">GitHub</a></p>
+        </section>
+
+        <section class="research-entry">
+          <h2>EdConnect</h2>
+          <p>API-driven web and payment interface for an Atlanta-area educational access nonprofit. Second place at 48in48.</p>
+          <p class="research-links"><a href="https://edconnectnow.org">Website</a></p>
+        </section>
       </div>
-    </section>
     </main>
 
   </div>
