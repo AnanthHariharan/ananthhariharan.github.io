@@ -8,6 +8,14 @@
   <title>Research — Ananth Hariharan</title>
 
   <link rel="canonical" href="https://ananth.hariharan.uk/research.html" />
+  <!-- Languages:start -->
+  <link rel="alternate" hreflang="en" href="https://ananth.hariharan.uk/research.html" />
+  <link rel="alternate" hreflang="fr" href="https://ananth.hariharan.uk/fr/research.html" />
+  <link rel="alternate" hreflang="sa" href="https://ananth.hariharan.uk/sa/research.html" />
+  <link rel="alternate" hreflang="ta" href="https://ananth.hariharan.uk/ta/research.html" />
+  <link rel="alternate" hreflang="hi" href="https://ananth.hariharan.uk/hi/research.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ananth.hariharan.uk/research.html" />
+  <!-- Languages:end -->
 
   <link rel="icon" href="./white-knot.png" type="image/png" />
   <link rel="apple-touch-icon" href="./white-knot.png" />
@@ -19,8 +27,8 @@
   <link rel="stylesheet" href="./assets/css/classical.css" />
   <link rel="stylesheet" href="./assets/css/commonplace.css" />
   <link rel="stylesheet" href="./assets/css/sections.css" />
-  <link rel="stylesheet" href="./assets/css/site.css" />
-  <script src="./assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=languages" />
+  <script src="./assets/js/site.js?v=languages" defer></script>
 </head>
 
 <body>
@@ -59,70 +67,85 @@
     </nav>
     </div>
 
+    <!-- Display:start -->
+    <div class="page-tools" aria-label="Display settings">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-dark="Switch to dark mode" data-light="Switch to light mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <details class="language-menu">
+        <summary aria-label="Choose language"><span aria-hidden="true">🌐︎</span></summary>
+        <div class="language-options">
+        <a href="/research.html" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/fr/research.html" lang="fr" hreflang="fr">Français</a>
+        <a href="/sa/research.html" lang="sa" hreflang="sa">संस्कृतम्</a>
+        <a href="/ta/research.html" lang="ta" hreflang="ta">தமிழ்</a>
+        <a href="/hi/research.html" lang="hi" hreflang="hi">हिन्दी</a>
+        </div>
+      </details>
+    </div>
+    <!-- Display:end -->
     <main class="cb-main">
-      <p class="section-intro">I've worked on multi-agent systems, embodied AI, NLP, medical imaging, risk modelling, and high-performance computing.</p>
+      <p class="section-intro" data-i18n="research.intro">I've worked on multi-agent systems, embodied AI, NLP, medical imaging, risk modelling, and high-performance computing.</p>
 
       <div class="research-list">
         <section class="research-entry">
-          <h2>R&amp;D @ Blee</h2>
+          <h2 data-i18n="research.1.title">R&amp;D @ Blee</h2>
           <p class="research-year">2026-</p>
-          <p>Loop system for legal reviews with a novel gated architecture. Aim is to create a safe structure for self-improving agents and to effectively use agent precedents. Includes multi-channel ingestion framework and confidence gating for operations. Further (unpublished) related work on recursive self-improvement and knowledge graphs.</p>
+          <p data-i18n="research.1.1">Loop system for legal reviews with a novel gated architecture. Aim is to create a safe structure for self-improving agents and to effectively use agent precedents. Includes multi-channel ingestion framework and confidence gating for operations. Further (unpublished) related work on recursive self-improvement and knowledge graphs.</p>
           <p class="research-links"><a href="./Grounded_and_Gated.pdf">Publication</a></p>
-          <p class="research-topics">Agentic systems · Self-improvement · Agent safety</p>
+          <p class="research-topics" data-i18n="research.1.topics">Agentic systems · Self-improvement · Agent safety</p>
         </section>
 
         <section class="research-entry">
-          <h2>ChangeLing @ CMU</h2>
+          <h2 data-i18n="research.2.title">ChangeLing @ CMU</h2>
           <p class="research-year">2025</p>
-          <p>Worked with <a href="https://www.cs.cmu.edu/~dmortens/">David Mortensen</a>.</p>
-          <p>First ML model capturing and tracking features across major Vedic and Classical Sanskrit works, fine-tuned on mBERT. Aim is to create a system to understand evolving morphologies. Includes novel tokenization system and gold standard evals based on both Prātiśākhyam and modern Sanskrit scholarship. Also includes most comprehensive machine-friendly Vedic/Classical Sanskrit corpus as of its publication.</p>
+          <p data-i18n="research.2.1">Worked with <a href="https://www.cs.cmu.edu/~dmortens/">David Mortensen</a>.</p>
+          <p data-i18n="research.2.2">First ML model capturing and tracking features across major Vedic and Classical Sanskrit works, fine-tuned on mBERT. Aim is to create a system to understand evolving morphologies. Includes novel tokenization system and gold standard evals based on both Prātiśākhyam and modern Sanskrit scholarship. Also includes most comprehensive machine-friendly Vedic/Classical Sanskrit corpus as of its publication.</p>
           <p class="research-links"><a href="https://arxiv.org/abs/2512.05364">Publication</a> · <a href="https://github.com/AnanthHariharan/Shrauta-Lakshana">GitHub</a></p>
-          <p class="research-topics">ML fine-tuning · NLP</p>
+          <p class="research-topics" data-i18n="research.2.topics">ML fine-tuning · NLP</p>
         </section>
 
         <section class="research-entry">
-          <h2>ConvAI @ UIUC</h2>
+          <h2 data-i18n="research.3.title">ConvAI @ UIUC</h2>
           <p class="research-year">2024–2025</p>
-          <p>Worked with <a href="https://siebelschool.illinois.edu/about/people/faculty/gokhan">Gokhan Tur</a> and <a href="https://siebelschool.illinois.edu/about/people/faculty/dilek">Dilek Hakkani-Tur</a>.</p>
-          <p>Multi-agent verification system for embodied AI (physical simulation) tasks. Aim is reliable training environments for RL &amp; world model agents to do real-world tasks. Includes LLM-as-a-Judge evals and an annotated embodied AI dataset.</p>
+          <p data-i18n="research.3.1">Worked with <a href="https://siebelschool.illinois.edu/about/people/faculty/gokhan">Gokhan Tur</a> and <a href="https://siebelschool.illinois.edu/about/people/faculty/dilek">Dilek Hakkani-Tur</a>.</p>
+          <p data-i18n="research.3.2">Multi-agent verification system for embodied AI (physical simulation) tasks. Aim is reliable training environments for RL &amp; world model agents to do real-world tasks. Includes LLM-as-a-Judge evals and an annotated embodied AI dataset.</p>
           <p class="research-links"><a href="https://arxiv.org/abs/2509.02761">Publication</a> · <a href="https://github.com/AnanthHariharan/Task-Agents">GitHub</a></p>
-          <p class="research-topics">Embodied AI · Multi-agent systems · Long-horizon tasks</p>
+          <p class="research-topics" data-i18n="research.3.topics">Embodied AI · Multi-agent systems · Long-horizon tasks</p>
         </section>
 
         <section class="research-entry">
-          <h2>DEPEND Lab</h2>
+          <h2 data-i18n="research.4.title">DEPEND Lab</h2>
           <p class="research-year">2024–2025</p>
-          <p>Worked in <a href="https://ece.illinois.edu/about/directory/faculty/rkiyer">Ravi Iyer</a>'s <a href="https://depend.csl.illinois.edu/#sthash.Ysn9WFeE.Kjgs4neA.dpbs">lab</a>.</p>
-          <p>Tumorous cell simulation over multi-channel NLO imaging via custom DINOv2-based model. Aim is to detect cancer by simulating cells in pathology scans. Project done with Mayo Clinic and Carle Health.</p>
+          <p data-i18n="research.4.1">Worked in <a href="https://ece.illinois.edu/about/directory/faculty/rkiyer">Ravi Iyer</a>'s <a href="https://depend.csl.illinois.edu/#sthash.Ysn9WFeE.Kjgs4neA.dpbs">lab</a>.</p>
+          <p data-i18n="research.4.2">Tumorous cell simulation over multi-channel NLO imaging via custom DINOv2-based model. Aim is to detect cancer by simulating cells in pathology scans. Project done with Mayo Clinic and Carle Health.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/MIL-Pipeline">GitHub</a></p>
-          <p class="research-topics">Healthcare AI · Computer vision · Medical imaging</p>
+          <p class="research-topics" data-i18n="research.4.topics">Healthcare AI · Computer vision · Medical imaging</p>
         </section>
 
         <section class="research-entry">
-          <h2>Computer Vision @ UIUC</h2>
+          <h2 data-i18n="research.5.title">Computer Vision @ UIUC</h2>
           <p class="research-year">2024</p>
-          <p>Worked in <a href="https://dhoiem.cs.illinois.edu/">Derek Hoiem</a>'s <a href="https://vision.cs.illinois.edu/vision_website/">lab</a>.</p>
-          <p>Liquid neural network for dynamic vision models. Aim is to simulate physical materials through continuous-time environments. Includes LNN-based implementation for cartpole problem.</p>
+          <p data-i18n="research.5.1">Worked in <a href="https://dhoiem.cs.illinois.edu/">Derek Hoiem</a>'s <a href="https://vision.cs.illinois.edu/vision_website/">lab</a>.</p>
+          <p data-i18n="research.5.2">Liquid neural network for dynamic vision models. Aim is to simulate physical materials through continuous-time environments. Includes LNN-based implementation for cartpole problem.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Liquet-RL">GitHub</a></p>
-          <p class="research-topics">Computer vision · Physical simulation · Neural networks</p>
+          <p class="research-topics" data-i18n="research.5.topics">Computer vision · Physical simulation · Neural networks</p>
         </section>
 
         <section class="research-entry">
-          <h2>Illinois Risk Lab</h2>
+          <h2 data-i18n="research.6.title">Illinois Risk Lab</h2>
           <p class="research-year">2023</p>
-          <p>Worked in <a href="https://math.illinois.edu/directory/profile/xjing4">Xiaochen Jing</a>'s <a href="https://asrm.illinois.edu/illinois-risk-lab/irisk-lab-research">lab</a>.</p>
-          <p>Risk evaluation model for insurance claims via Hierarchical Attention Network model. Aim is to identify and weigh relationships between risk factors through an attention-based model. Includes modified HAN framework for document classification and evals over patent dataset.</p>
+          <p data-i18n="research.6.1">Worked in <a href="https://math.illinois.edu/directory/profile/xjing4">Xiaochen Jing</a>'s <a href="https://asrm.illinois.edu/illinois-risk-lab/irisk-lab-research">lab</a>.</p>
+          <p data-i18n="research.6.2">Risk evaluation model for insurance claims via Hierarchical Attention Network model. Aim is to identify and weigh relationships between risk factors through an attention-based model. Includes modified HAN framework for document classification and evals over patent dataset.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/HAN_Risk_Eval">GitHub</a></p>
-          <p class="research-topics">Risk modelling · Machine learning</p>
+          <p class="research-topics" data-i18n="research.6.topics">Risk modelling · Machine learning</p>
         </section>
 
         <section class="research-entry">
-          <h2>National Center for Supercomputing Applications</h2>
+          <h2 data-i18n="research.7.title">National Center for Supercomputing Applications</h2>
           <p class="research-year">2021</p>
-          <p>Worked in <a href="https://www.ncsa.illinois.edu/directory/profile/dskatz/">Daniel Katz</a>'s <a href="https://parsl-project.org/">lab</a>.</p>
-          <p>Cost/efficiency evaluation tool for multi-core computers running parallelization scripts over Python. Aim is to optimize compute costs for task complexity. Includes cores-per-worker evaluation tool for parallel-scripted apps.</p>
+          <p data-i18n="research.7.1">Worked in <a href="https://www.ncsa.illinois.edu/directory/profile/dskatz/">Daniel Katz</a>'s <a href="https://parsl-project.org/">lab</a>.</p>
+          <p data-i18n="research.7.2">Cost/efficiency evaluation tool for multi-core computers running parallelization scripts over Python. Aim is to optimize compute costs for task complexity. Includes cores-per-worker evaluation tool for parallel-scripted apps.</p>
           <p class="research-links"><a href="https://parsl-project.org/parslfest2021-files/hariharan-eeps.pdf">Presentation</a> · <a href="https://github.com/kommav/EEPS/">GitHub</a></p>
-          <p class="research-topics">Parallel computing · High-performance computing · Performance analysis</p>
+          <p class="research-topics" data-i18n="research.7.topics">Parallel computing · High-performance computing · Performance analysis</p>
         </section>
       </div>
     </main>

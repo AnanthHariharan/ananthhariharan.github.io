@@ -8,6 +8,14 @@
   <title>Ananth Hariharan</title>
 
   <link rel="canonical" href="https://ananth.hariharan.uk/" />
+  <!-- Languages:start -->
+  <link rel="alternate" hreflang="en" href="https://ananth.hariharan.uk/" />
+  <link rel="alternate" hreflang="fr" href="https://ananth.hariharan.uk/fr/" />
+  <link rel="alternate" hreflang="sa" href="https://ananth.hariharan.uk/sa/" />
+  <link rel="alternate" hreflang="ta" href="https://ananth.hariharan.uk/ta/" />
+  <link rel="alternate" hreflang="hi" href="https://ananth.hariharan.uk/hi/" />
+  <link rel="alternate" hreflang="x-default" href="https://ananth.hariharan.uk/" />
+  <!-- Languages:end -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ananth Hariharan" />
   <meta property="og:description" content="Selected essays and research by Ananth Hariharan." />
@@ -20,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/home.css" />
-  <link rel="stylesheet" href="./assets/css/site.css" />
-  <script src="./assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=languages" />
+  <script src="./assets/js/site.js?v=languages" defer></script>
 </head>
 
 <body>
@@ -58,12 +66,23 @@
       </div>
     </nav>
 
+    <!-- Display:start -->
     <div class="page-tools" aria-label="Display settings">
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
-      <button class="language-button" type="button" aria-label="Language selection coming soon" disabled><span aria-hidden="true">🌐︎</span></button>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-dark="Switch to dark mode" data-light="Switch to light mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <details class="language-menu">
+        <summary aria-label="Choose language"><span aria-hidden="true">🌐︎</span></summary>
+        <div class="language-options">
+        <a href="/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+        <a href="/sa/" lang="sa" hreflang="sa">संस्कृतम्</a>
+        <a href="/ta/" lang="ta" hreflang="ta">தமிழ்</a>
+        <a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a>
+        </div>
+      </details>
     </div>
+    <!-- Display:end -->
     <main id="main" tabindex="-1">
-      <p class="home-intro">I'm <strong>Ananth Hariharan</strong>. I work on recursive self-improvement, open-source &amp; agent infra, and evals research. Currently based in San Francisco, CA. I also write for fun.</p>
+      <p class="home-intro" data-i18n="index.intro">I'm <strong>Ananth Hariharan</strong>. I work on recursive self-improvement, open-source &amp; agent infra, and evals research. Currently based in San Francisco, CA. I also write for fun.</p>
     </main>
   </div>
 </body>

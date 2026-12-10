@@ -10,7 +10,9 @@
   const album = root.querySelector(".explorer-album");
   const intro = root.querySelector(".explorer-intro");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const data = new URL("./data/explorer/", document.baseURI);
+  const lang = document.documentElement.lang;
+  const siteRoot = new URL(document.documentElement.dataset.siteRoot || "./", document.baseURI);
+  const data = new URL("data/explorer/", siteRoot);
   const svgNS = "http://www.w3.org/2000/svg";
   const regionCode = /^([A-Z]{3}-[A-Z]{2})-.+$/;
 
@@ -18,6 +20,11 @@
   let width = 0, height = 0, activeRegion = null, activePlace = null;
   let rotation = [-14, -23], zoom = 1;
   let cameraFrame, finishFlight, routeVersion = 0, drag;
+  let messages = {};
+
+  function message(key, fallback, fields = {}) {
+    return (messages[key] || fallback).replace(/\{(\w+)\}/g, (_, name) => fields[name]);
+  }
 
   async function json(url) {
     const response = await fetch(url);
@@ -175,7 +182,7 @@
     setPath(regionMap, "atlas-neighbours", path(featureCollection(nearby)));
     setPath(regionMap, "atlas-selected", path(featureCollection(selected)));
     positionPins(projection, group.places);
-    status.textContent = selected.length ? "" : "Regional boundary unavailable.";
+    status.textContent = selected.length ? "" : message("noBoundary", "Regional boundary unavailable.");
   }
 
   function resize() {
@@ -191,13 +198,19 @@
 
   function showAlbum(place, group) {
     album.hidden = false;
-    const regionName = locations.regions[place.region]?.name;
-    const label = place.albumLabel || [place.name, regionName].filter(Boolean).join(", ");
+    const regionName = messages.region?.[place.region] || locations.regions[place.region]?.name;
+    const albumLabel = messages.label?.[place.id] || (lang === "en" ? place.albumLabel : null);
+    const label = albumLabel || [place.name, regionName].filter(Boolean).join(", ");
     const summary = document.createElement("p");
     summary.className = "explorer-place-intro";
     summary.tabIndex = -1;
     summary.append(textElement("strong", label));
-    if (place.description) summary.append(document.createElement("br"), place.description);
+    const description = messages.note?.[place.id] || place.description;
+    if (description) {
+      const note = textElement("span", description);
+      if (lang !== "en" && !messages.note?.[place.id]) note.lang = "en";
+      summary.append(document.createElement("br"), note);
+    }
     const gallery = document.createElement("div");
     gallery.className = "explorer-gallery";
     for (const [i, photo] of place.photos.entries()) {
@@ -211,15 +224,15 @@
       ).href;
       image.loading = i < 4 ? "eager" : "lazy";
       image.decoding = "async";
-      image.alt = photo.alt || `${place.name}, photograph ${i + 1}`;
+      image.alt = photo.alt || message("photoAlt", "{place}, photograph {number}", { place: place.name, number: i + 1 });
       image.addEventListener("error", () => {
-        anchor.replaceChildren(`Open photograph ${i + 1}`);
+        anchor.replaceChildren(message("openPhoto", "Open photograph {number}", { number: i + 1 }));
       }, { once: true });
       anchor.append(image);
       gallery.append(anchor);
     }
     album.replaceChildren(summary, gallery);
-    crumbs.replaceChildren(link("Explorer"), link(group.name, group.id));
+    crumbs.replaceChildren(link(message("photographs", "Explorer")), link(group.name, group.id));
     return summary;
   }
 
@@ -250,13 +263,13 @@
       atlas.dataset.view = "globe";
       stage.tabIndex = 0;
       setPins(regions);
-      if (!regions.length) status.textContent = "No regions have been added yet.";
+      if (!regions.length) status.textContent = message("noRegions", "No regions have been added yet.");
       resize();
       if (priorRegion) stage.focus({ preventScroll: true });
       return;
     }
 
-    crumbs.replaceChildren(link("← Globe"), textElement("span", group.name));
+    crumbs.replaceChildren(link(message("back", "← Globe")), textElement("span", group.name));
     stage.tabIndex = -1;
     const shouldFly = !priorPlace && atlas.dataset.view !== "region" && group.coordinates;
     if (shouldFly) {
@@ -268,7 +281,7 @@
       atlas.dataset.view = "region";
       setPins([]);
       regionMap.replaceChildren();
-      status.textContent = "Map coordinates have not been recorded for this region yet.";
+      status.textContent = message("noCoords", "Map coordinates have not been recorded for this region yet.");
       return;
     }
 
@@ -284,7 +297,7 @@
     } catch (error) {
       if (version !== routeVersion) return;
       console.error(error);
-      status.textContent = "The region map could not load. Please reload to try again.";
+      status.textContent = message("mapError", "The region map could not load. Please reload to try again.");
     }
   }
 
@@ -329,10 +342,14 @@
   }
 
   async function initialize() {
+    const localization = lang === "en" ? Promise.resolve({}) :
+      json(new URL(`data/i18n/${lang}-explorer.json`, siteRoot));
+    const stringsReady = localization.then((strings) => { messages = strings; });
     const [catalog, map, photoIndex] = await Promise.all([
       json(new URL("locations.json", data)),
       json(new URL("world.json", data)),
       json(new URL("r2-albums.json", data)),
+      stringsReady,
     ]);
     locations = catalog;
     world = featureCollection(orient(map.features));
@@ -340,27 +357,28 @@
     regionGroups = new Map();
     places = new Map();
     for (const { id, name, members } of locations.groups) {
-      const group = { id, name, members, places: [] };
+      const group = { id, name: messages.region?.[id] || name, members, places: [] };
       regionGroups.set(id, group);
       for (const member of members) regionGroups.set(member, group);
     }
     for (const entry of photoIndex.places) {
       const region = entry.id.match(regionCode)?.[1];
       if (!region) continue;
-      const place = { ...locations.places[entry.id], ...entry, region };
+      const place = { ...locations.places[entry.id], ...entry, name: messages.place?.[entry.id] || entry.name, region };
       places.set(place.id, place);
       let group = regionGroups.get(region);
       if (!group) {
-        group = { id: region, members: [region], name: locations.regions[region]?.name || region, places: [] };
+        group = { id: region, members: [region], name: messages.region?.[region] || locations.regions[region]?.name || region, places: [] };
         regionGroups.set(region, group);
       }
       groups.set(group.id, group);
       group.places.push(place);
     }
 
-    regions = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
+    const collator = new Intl.Collator(lang);
+    regions = [...groups.values()].sort((a, b) => collator.compare(a.name, b.name));
     for (const group of regions) {
-      group.places.sort((a, b) => a.name.localeCompare(b.name));
+      group.places.sort((a, b) => collator.compare(a.name, b.name));
       const coordinates = group.places.flatMap((place) => place.coordinates ? [place.coordinates] : []);
       group.coordinates = coordinates.length ? d3.geoCentroid({ type: "MultiPoint", coordinates }) : null;
     }
@@ -374,6 +392,6 @@
 
   initialize().catch((error) => {
     console.error(error);
-    status.textContent = "The atlas could not load. Please reload to try again.";
+    status.textContent = message("atlasError", "The atlas could not load. Please reload to try again.");
   });
 })();

@@ -1,0 +1,4 @@
+display = Display settings
+language = Choose language
+dark = Switch to dark mode
+light = Switch to light mode

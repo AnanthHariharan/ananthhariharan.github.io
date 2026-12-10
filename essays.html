@@ -8,6 +8,14 @@
   <title>Essays — Ananth Hariharan</title>
 
   <link rel="canonical" href="https://ananth.hariharan.uk/essays.html" />
+  <!-- Languages:start -->
+  <link rel="alternate" hreflang="en" href="https://ananth.hariharan.uk/essays.html" />
+  <link rel="alternate" hreflang="fr" href="https://ananth.hariharan.uk/fr/essays.html" />
+  <link rel="alternate" hreflang="sa" href="https://ananth.hariharan.uk/sa/essays.html" />
+  <link rel="alternate" hreflang="ta" href="https://ananth.hariharan.uk/ta/essays.html" />
+  <link rel="alternate" hreflang="hi" href="https://ananth.hariharan.uk/hi/essays.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ananth.hariharan.uk/essays.html" />
+  <!-- Languages:end -->
 
   <link rel="icon" href="./white-knot.png" type="image/png" />
   <link rel="apple-touch-icon" href="./white-knot.png" />
@@ -19,8 +27,8 @@
   <link rel="stylesheet" href="./assets/css/classical.css" />
   <link rel="stylesheet" href="./assets/css/commonplace.css" />
   <link rel="stylesheet" href="./assets/css/sections.css" />
-  <link rel="stylesheet" href="./assets/css/site.css" />
-  <script src="./assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=languages" />
+  <script src="./assets/js/site.js?v=languages" defer></script>
 </head>
 
 <body>
@@ -59,8 +67,23 @@
     </nav>
     </div>
 
+    <!-- Display:start -->
+    <div class="page-tools" aria-label="Display settings">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-dark="Switch to dark mode" data-light="Switch to light mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <details class="language-menu">
+        <summary aria-label="Choose language"><span aria-hidden="true">🌐︎</span></summary>
+        <div class="language-options">
+        <a href="/essays.html" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/fr/essays.html" lang="fr" hreflang="fr">Français</a>
+        <a href="/sa/essays.html" lang="sa" hreflang="sa">संस्कृतम्</a>
+        <a href="/ta/essays.html" lang="ta" hreflang="ta">தமிழ்</a>
+        <a href="/hi/essays.html" lang="hi" hreflang="hi">हिन्दी</a>
+        </div>
+      </details>
+    </div>
+    <!-- Display:end -->
     <main class="cb-main">
-      <p class="section-intro">I write on topics related to artificial intelligence, philosophy &amp; spirituality, and broader things that pique my interest.</p>
+      <p class="section-intro" data-i18n="essays.intro">I write on topics related to artificial intelligence, philosophy &amp; spirituality, and broader things that pique my interest.</p>
     </main>
 
   </div>

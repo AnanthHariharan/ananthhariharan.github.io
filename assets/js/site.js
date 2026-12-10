@@ -11,7 +11,7 @@ function updateThemeButton() {
   if (!themeToggle) return;
   const isDark = root.dataset.theme === 'dark';
   themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle.setAttribute('aria-label', isDark ? themeToggle.dataset.light : themeToggle.dataset.dark);
   themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
 }
 
@@ -27,14 +27,27 @@ themeToggle?.addEventListener('click', () => {
   updateThemeButton();
 });
 
+function openMenus() {
+  return document.querySelectorAll('.social-menu[open], .language-menu[open]');
+}
+
+function updateLanguageLinks() {
+  document.querySelectorAll('.language-options a').forEach((anchor) => {
+    anchor.hash = location.hash;
+  });
+}
+
+updateLanguageLinks();
+window.addEventListener('hashchange', updateLanguageLinks);
+
 document.addEventListener('click', (event) => {
-  document.querySelectorAll('.social-menu[open]').forEach((menu) => {
+  openMenus().forEach((menu) => {
     if (!menu.contains(event.target)) menu.open = false;
   });
 });
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  document.querySelectorAll('.social-menu[open]').forEach((menu) => {
+  openMenus().forEach((menu) => {
     menu.open = false;
     menu.querySelector('summary').focus();
   });

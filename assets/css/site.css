@@ -92,3 +92,43 @@ html[data-theme="dark"] {
   --color-accent-600: #d6c8a9;
   --color-accent-700: #e4d8bf;
 }
+
+.language-menu { position: relative; }
+.language-menu summary {
+  display: grid;
+  place-items: center;
+  padding: .25rem;
+  color: var(--sidebar-color);
+  cursor: pointer;
+  font: 1.5rem/1 Georgia, serif;
+  list-style: none;
+}
+.language-menu summary::-webkit-details-marker { display: none; }
+.language-menu summary:focus-visible, .language-options a:focus-visible {
+  outline: 2px solid var(--sidebar-color);
+  outline-offset: 3px;
+}
+.language-options {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  display: grid;
+  min-width: 9rem;
+  padding: .4rem;
+  background: var(--popup-bg);
+  border: 1px solid var(--color-divider);
+}
+.language-options a {
+  color: var(--sidebar-color);
+  padding: .4rem .6rem;
+  text-decoration: none;
+}
+.language-options a:is(:hover, [aria-current]) { text-decoration: underline; }
+
+:lang(sa), :lang(hi) { --body-font: "Noto Serif Devanagari", "Kohinoor Devanagari", Mangal, serif; }
+:lang(ta) { --body-font: "Noto Serif Tamil", "Tamil MN", Latha, serif; }
+html:is(:lang(sa), :lang(hi), :lang(ta)) {
+  --title-font: var(--body-font);
+  --font-heading: var(--body-font);
+  --font-body: var(--body-font);
+}
