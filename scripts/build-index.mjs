@@ -1,20 +1,5 @@
-// Build the photography index and optionally refresh the cached Substack feed.
-//
-// Reads:   public-photos/photos.json   (one entry per photo album)
-//          data/substack.json          (one entry per Substack post)
-// Writes:  the block between <!-- INDEX:START --> and <!-- INDEX:END --> in
-//          photographs.html — albums by date
-//
-// Run:     node scripts/build-index.mjs            (from the cached feed)
-//          node scripts/build-index.mjs --fetch    (refresh the feed first)
-//
-// No dependencies. Re-run after scripts/build-photos.mjs, and with --fetch
-// after publishing on Substack.
-//
-// Substack is read at build time, not in the browser: its RSS sends no
-// Access-Control-Allow-Origin header, so a fetch from the site's own origin is
-// blocked. The fetched feed is cached in data/substack.json and committed, so
-// the build stays reproducible (and works offline) between publications.
+// Refresh the cached Substack feed.
+// Run with --fetch to retrieve the latest posts.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -22,32 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const MANIFEST = path.join(ROOT, "public-photos", "photos.json");
 const POSTS = path.join(ROOT, "data", "substack.json");
-const PHOTOGRAPHS = path.join(ROOT, "photographs.html");
 
 const FEED_URL = "https://ananthhariharan.substack.com/feed";
-
-const START = "<!-- INDEX:START -->";
-const END = "<!-- INDEX:END -->";
-
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-const STRIP = 3; // thumbnails per album entry
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-}
-
-// "MAY 2026" within a month, "MAR–MAY 2026" within a year, "2022–2026" across years.
-function dateLabel(first, last) {
-  if (first.getUTCFullYear() !== last.getUTCFullYear()) {
-    return `${first.getUTCFullYear()}–${last.getUTCFullYear()}`;
-  }
-  if (first.getUTCMonth() !== last.getUTCMonth()) {
-    return `${MONTHS[first.getUTCMonth()]}–${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
-  }
-  return `${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
-}
 
 // ---------- Substack ----------
 
@@ -115,124 +77,10 @@ async function loadPosts({ refresh }) {
 
   const cached = await readCache();
   if (!cached) {
-    console.log("data/substack.json missing — run with --fetch. Building photographs only.");
+    console.log("data/substack.json missing — run with --fetch.");
     return [];
   }
   return cached.posts;
 }
 
-// ---------- Photo albums ----------
-
-function albumsFrom(photos) {
-  const byAlbum = new Map();
-  for (const p of photos) {
-    if (!p.thumbUrl) continue;
-    if (!byAlbum.has(p.album)) byAlbum.set(p.album, []);
-    byAlbum.get(p.album).push(p);
-  }
-
-  const albums = [];
-  for (const [name, all] of byAlbum) {
-    // Only about half the library carries EXIF dates: the dated photographs
-    // set the album's date, but the whole album counts and can be shown.
-    const dates = all.filter((p) => p.takenAt).map((p) => new Date(p.takenAt)).sort((a, b) => a - b);
-    if (dates.length === 0) continue;
-
-    // Starred photographs lead the strip; the rest fall in chronological
-    // order, with undated ones last.
-    const picks = [...all]
-      .sort(
-        (a, b) =>
-          Number(b.starred) - Number(a.starred) ||
-          Number(Boolean(b.takenAt)) - Number(Boolean(a.takenAt)) ||
-          new Date(a.takenAt || 0) - new Date(b.takenAt || 0)
-      )
-      .slice(0, STRIP);
-
-    albums.push({
-      kind: "album",
-      sortKey: dates[dates.length - 1],
-      label: dateLabel(dates[0], dates[dates.length - 1]),
-      name,
-      count: all.length,
-      picks,
-    });
-  }
-  return albums;
-}
-
-// ---------- Rendering ----------
-
-function renderAlbum(album) {
-  const plates = album.picks
-    .map((p) => `            <a href="./photos/"><img src="./${p.thumbUrl}" alt="" loading="lazy" /></a>`)
-    .join("\n");
-  const rest = album.count - album.picks.length;
-  const note = rest > 0 ? `${rest} more in the library.` : "In the library.";
-
-  return `        <article class="cb-entry cb-entry--plates">
-          <h3>${escapeHtml(album.name)}</h3>
-          <div class="cb-plates">
-${plates}
-          </div>
-          <p class="cb-plates-note"><a href="./photos/">${note}</a></p>
-        </article>`;
-}
-
-function renderPost(post) {
-  const body =
-    post.subtitle && post.subtitle !== post.title
-      ? `\n          <p class="cb-body">${escapeHtml(post.subtitle)}</p>`
-      : "";
-  return `        <article class="cb-entry">
-          <h3><a href="${escapeHtml(post.url)}" target="_blank" rel="noopener">${escapeHtml(post.title)}</a></h3>${body}
-        </article>`;
-}
-
-function renderEntry(entry, isFirst) {
-  const rule = `<div class="cb-index-rule${isFirst ? " cb-index-rule--first" : ""}"></div>`;
-  const date = `<p class="cb-date${isFirst ? " cb-date--current" : ""}">${entry.label}</p>`;
-  const body = entry.kind === "album" ? renderAlbum(entry) : renderPost(entry);
-  return `        ${rule}\n\n        ${date}\n${body}`;
-}
-
-function renderBlock(entries) {
-  if (entries.length === 0) {
-    return `        <div class="cb-index-rule cb-index-rule--first"></div>
-        <p class="cb-empty">Nothing listed yet.</p>`;
-  }
-  return entries.map((e, i) => renderEntry(e, i === 0)).join("\n\n");
-}
-
-async function writeBlock(file, block) {
-  const page = await fs.readFile(file, "utf8");
-  const from = page.indexOf(START);
-  const to = page.indexOf(END);
-  if (from === -1 || to === -1) {
-    throw new Error(`${path.basename(file)} is missing the ${START} / ${END} markers`);
-  }
-  await fs.writeFile(file, `${page.slice(0, from + START.length)}\n${block}\n${page.slice(to)}`);
-}
-
-// ---------- Build ----------
-
-const refresh = process.argv.includes("--fetch");
-
-const manifest = JSON.parse(await fs.readFile(MANIFEST, "utf8"));
-const albums = albumsFrom(manifest.photos);
-
-const posts = (await loadPosts({ refresh })).map((p) => {
-  const d = new Date(p.date);
-  return { kind: "post", sortKey: d, label: dateLabel(d, d), ...p };
-});
-
-albums.sort((a, b) => b.sortKey - a.sortKey);
-posts.sort((a, b) => b.sortKey - a.sortKey);
-
-await writeBlock(PHOTOGRAPHS, renderBlock(albums));
-
-const skipped = new Set(manifest.photos.map((p) => p.album));
-for (const a of albums) skipped.delete(a.name);
-console.log(`photographs.html: ${albums.length} albums.`);
-console.log(`data/substack.json: ${posts.length} cached posts.`);
-if (skipped.size) console.log(`skipped (no dated photographs): ${[...skipped].join(", ")}`);
+await loadPosts({ refresh: process.argv.includes("--fetch") });

@@ -1,0 +1,649 @@
+{
+  "regions": {
+    "CAN-ON": {
+      "name": "Ontario",
+      "boundary": "ON"
+    },
+    "CHN-HK": {
+      "name": "Hong Kong",
+      "boundary": "HK"
+    },
+    "ESP-IB": {
+      "name": "Balearic Islands",
+      "boundary": "PM"
+    },
+    "GBR-EN": {
+      "name": "England",
+      "boundary": "EN"
+    },
+    "IND-KL": {
+      "name": "Kerala",
+      "boundary": "KL"
+    },
+    "IND-TN": {
+      "name": "Tamil Nadu",
+      "boundary": "TN"
+    },
+    "IND-UK": {
+      "name": "Uttarakhand",
+      "boundary": "UT"
+    },
+    "MEX-BC": {
+      "name": "Baja California",
+      "boundary": "BCN"
+    },
+    "MEX-QR": {
+      "name": "Quintana Roo",
+      "boundary": "ROO"
+    },
+    "MEX-YU": {
+      "name": "Yucatán",
+      "boundary": "YUC"
+    },
+    "USA-CA": {
+      "name": "California",
+      "boundary": "CA"
+    },
+    "USA-FL": {
+      "name": "Florida",
+      "boundary": "FL"
+    },
+    "USA-GA": {
+      "name": "Georgia",
+      "boundary": "GA"
+    },
+    "USA-ID": {
+      "name": "Idaho",
+      "boundary": "ID"
+    },
+    "USA-IL": {
+      "name": "Illinois",
+      "boundary": "IL"
+    },
+    "USA-IN": {
+      "name": "Indiana",
+      "boundary": "IN"
+    },
+    "USA-KY": {
+      "name": "Kentucky",
+      "boundary": "KY"
+    },
+    "USA-NV": {
+      "name": "Nevada",
+      "boundary": "NV"
+    },
+    "USA-NY": {
+      "name": "New York",
+      "boundary": "NY"
+    },
+    "USA-OH": {
+      "name": "Ohio",
+      "boundary": "OH"
+    },
+    "USA-TN": {
+      "name": "Tennessee",
+      "boundary": "TN"
+    },
+    "USA-TX": {
+      "name": "Texas",
+      "boundary": "TX"
+    },
+    "USA-UT": {
+      "name": "Utah",
+      "boundary": "UT"
+    },
+    "USA-WA": {
+      "name": "Washington",
+      "boundary": "WA"
+    },
+    "USA-WI": {
+      "name": "Wisconsin",
+      "boundary": "WI"
+    },
+    "USA-WY": {
+      "name": "Wyoming",
+      "boundary": "WY"
+    }
+  },
+  "places": {
+    "CAN-ON-Hamilton": {
+      "name": "Hamilton",
+      "coordinates": [
+        -79.87,
+        43.26
+      ],
+      "description": "City at the western tip of Lake Ontario with a drive-through African safari."
+    },
+    "CAN-ON-Niagara_Falls": {
+      "name": "Niagara Falls",
+      "coordinates": [
+        -79.07,
+        43.08
+      ],
+      "description": "On the US-Canadian border, largest waterfalls (by volume) in North America. Don’t ask me how many times I’ve been here."
+    },
+    "CAN-ON-Toronto": {
+      "name": "Toronto",
+      "coordinates": [
+        -79.38,
+        43.65
+      ],
+      "description": "Canada’s largest city, and one of the most balanced-feeling places I’ve seen between skyscrapers, nature, and heritage."
+    },
+    "CAN-ON-Windsor": {
+      "name": "Windsor",
+      "coordinates": [
+        -83.04,
+        42.31
+      ],
+      "description": "Just passing by, really. Just struck by the oxidised copper roofs on these Victorian Gothic and Châteauesque buildings, something that looks uniquely Canadian to me."
+    },
+    "CHN-HK-Hong_Kong": {
+      "name": "Hong Kong",
+      "coordinates": [
+        114.1694,
+        22.3193
+      ],
+      "description": "Islands that were initially the spoils of the Opium Wars, now the East’s premier financial centre. Surprising amount of nature for such a dense city, and feng-shui principles are littered across the cityscape if you know where to look. One of my best one-day layover trips.",
+      "albumLabel": "Hong Kong, China"
+    },
+    "ESP-IB-Palma": {
+      "name": "Palma",
+      "coordinates": [
+        2.65,
+        39.57
+      ],
+      "description": "An amalgamation of influence from Roman, Byzantine, Islamic, Spanish, and now Anglo-German tourist rule. Highlights included an incredible visual introduction to the warmer gothic styles of Spain, an esoteric tour of hidden chapels by centenarian nuns, and a surprising number of Haryanvi shopkeepers."
+    },
+    "GBR-EN-London": {
+      "name": "London",
+      "coordinates": [
+        -0.13,
+        51.51
+      ],
+      "description": "My favourite city on Earth. Photographs are from an overnight layover walking from Greenwich to Kensington. Got much of Westminster’s best to myself that night."
+    },
+    "IND-KL-Trivandrum": {
+      "name": "Trivandrum",
+      "coordinates": [
+        76.9366,
+        8.5241
+      ],
+      "description": "Capital of erstwhile Travancore and literally means “Ananth’ City”. Its mix of palaces and iconic Kerala-style temples illustrate it as a homegrown civilisation in its own right."
+    },
+    "IND-TN-Chidambaram": {
+      "name": "Chidambaram",
+      "coordinates": [
+        79.6954,
+        11.399
+      ],
+      "description": "The capital of southern Śaivam, the Nataraja temple has a dominating presence of serenity."
+    },
+    "IND-TN-Kumbakonam": {
+      "name": "Kumbakonam",
+      "coordinates": [
+        79.3823,
+        10.9602
+      ],
+      "description": "A temple town in the Kaveri delta. The Mahamaham tank is the sort of landmark that tells you at once what the town was built around."
+    },
+    "IND-TN-Madras": {
+      "name": "Madras",
+      "coordinates": [
+        80.27,
+        13.08
+      ],
+      "description": "A coastal city where the streets around the Kapaleeshwarar temple and the Indo-Saracenic buildings of the Raj feel like parts of entirely different capitals. The Marina leaves room to take it all in."
+    },
+    "IND-TN-Paranur": {
+      "name": "Paranur",
+      "coordinates": [
+        79.99,
+        12.73
+      ],
+      "description": "A small village near Chengalpattu. A quieter stop in a state whose temple towns tend to make a considerably grander entrance."
+    },
+    "IND-TN-Tanjore": {
+      "name": "Tanjore",
+      "coordinates": [
+        79.1378,
+        10.787
+      ],
+      "description": "The Brihadīśvara temple is the most commanding remnant of the Chola capital. Its stone tower makes a persuasive case for looking up before looking around."
+    },
+    "IND-TN-Thiruvandipuram": {
+      "name": "Thiruvandipuram",
+      "coordinates": [
+        79.7147,
+        11.7419
+      ],
+      "description": "A Vaiṣṇava pilgrimage stop near Cuddalore, centred on the Devanathaswamy temple. The shrine up the hill gives the town two quite different places to pause."
+    },
+    "IND-TN-Thiruvidaimaruthur": {
+      "name": "Thiruvidaimaruthur",
+      "coordinates": [
+        79.4679,
+        10.991
+      ],
+      "description": "Another of the Kaveri delta’s temple towns, built around the Mahalingaswamy temple. The long enclosures make the scale clear a little at a time."
+    },
+    "IND-TN-Tirunelveli": {
+      "name": "Tirunelveli",
+      "coordinates": [
+        77.7,
+        8.73
+      ],
+      "description": "A city on the Tamiraparani, known for the Nellaiappar temple and for halwa. A respectable combination of reasons to stop."
+    },
+    "IND-TN-Trichy": {
+      "name": "Trichy",
+      "coordinates": [
+        78.7047,
+        10.7905
+      ],
+      "description": "Home to the Śrīrangam temple, the capital of Tamil Vaiṣṇavam and a unique multi-layered city of itself."
+    },
+    "IND-TN-Vaitheeswaran_Koil": {
+      "name": "Vaitheeswaran Koil",
+      "coordinates": [
+        79.7098,
+        11.1987
+      ],
+      "description": "A temple town named for Śiva in his role as physician. It’s also associated with Mars and with palm-leaf astrology, so there’s quite a bit going on for a small place."
+    },
+    "IND-UK-Almora": {
+      "name": "Almora",
+      "coordinates": [
+        79.6591,
+        29.5971
+      ],
+      "description": "An old Kumaoni town stretched along a ridge. The bazaar has its own rhythm, and every so often a gap in the buildings reminds you how high up you are."
+    },
+    "IND-UK-Corbett_Park": {
+      "name": "Corbett National Park",
+      "coordinates": [
+        78.7766,
+        29.53
+      ],
+      "description": "Sal forests, grasslands, and the Ramganga at the foot of the Himalayas. The tiger gets top billing, but the river is what gives the park its shape."
+    },
+    "IND-UK-Jageshwar_Dham": {
+      "name": "Jageshwar Dham",
+      "coordinates": [
+        79.8544,
+        29.6375
+      ],
+      "description": "A cluster of stone Śaiva temples in a valley of deodar cedars. The forest is as much a part of the setting as the shrines."
+    },
+    "IND-UK-Ramnagar": {
+      "name": "Ramnagar",
+      "coordinates": [
+        79.1265,
+        29.3948
+      ],
+      "description": "A foothill town on the Kosi and one of the main ways into Corbett. The plains and the hills are still close enough here to see where one gives way to the other."
+    },
+    "IND-UK-Ranikhet": {
+      "name": "Ranikhet",
+      "coordinates": [
+        79.4323,
+        29.6437
+      ],
+      "description": "An old cantonment in the Kumaon hills, with pine woods and long views toward the snowy peaks. The Himalayas do rather well as a backdrop."
+    },
+    "MEX-BC-Rosarito": {
+      "name": "Rosarito",
+      "coordinates": [
+        -117.06,
+        32.34
+      ],
+      "description": "A town down the Pacific coast from Tijuana, where the beach and the highway are never very far apart. The sea is the more compelling of the two."
+    },
+    "MEX-BC-Tijuana": {
+      "name": "Tijuana",
+      "coordinates": [
+        -117.04,
+        32.51
+      ],
+      "description": "A border city that makes sense on its own terms once you look beyond the crossing. Avenida Revolución is just one part of a much larger city."
+    },
+    "MEX-QR-Cancun": {
+      "name": "Cancún",
+      "coordinates": [
+        -86.8515,
+        21.1619
+      ],
+      "description": "A Caribbean resort city with a hotel strip squeezed between a lagoon and the sea. There’s an entire city on the mainland behind that familiar strip of turquoise."
+    },
+    "MEX-QR-Playa_del_Carmen": {
+      "name": "Playa del Carmen",
+      "coordinates": [
+        -87.07,
+        20.63
+      ],
+      "description": "A former fishing town on the Riviera Maya. Fifth Avenue does most of the talking; the Caribbean is a block or two away."
+    },
+    "MEX-YU-Chichen_Itza": {
+      "name": "Chichén Itzá",
+      "coordinates": [
+        -88.5686,
+        20.6843
+      ],
+      "description": "An old Maya city with a pyramid, a vast ball court, and a sacred cenote. The pyramid gets most of the photographs, but the ball court gives a better sense of the scale."
+    },
+    "USA-CA-Los_Angeles": {
+      "name": "Los Angeles",
+      "coordinates": [
+        -118.24,
+        34.05
+      ],
+      "description": "A collection of places that happen to share a city name. The old theatres downtown, the hills, and the Pacific all seem to belong to different versions of Los Angeles."
+    },
+    "USA-CA-Napa_Valley": {
+      "name": "Napa Valley",
+      "coordinates": [
+        -122.452,
+        38.502
+      ],
+      "description": "Vines in neat rows on the valley floor, with oak-covered hills behind them. The landscape makes a decent argument for taking the slower road."
+    },
+    "USA-CA-Pismo_Beach": {
+      "name": "Pismo Beach",
+      "coordinates": [
+        -120.64,
+        35.14
+      ],
+      "description": "A Central Coast beach town with a pier, bluffs, and plenty of room for the fog to come in. A pleasingly literal name for a place so thoroughly about its beach."
+    },
+    "USA-CA-San_Diego": {
+      "name": "San Diego",
+      "coordinates": [
+        -117.16,
+        32.72
+      ],
+      "description": "A city where the Pacific and the Mexican border both feel close. Balboa Park’s Spanish-style courtyards are one of its more extravagant surprises."
+    },
+    "USA-CA-San_Francisco": {
+      "name": "San Francisco",
+      "coordinates": [
+        -122.42,
+        37.77
+      ],
+      "description": "Now my hometown and the city I deem to be the imperfect capital of the new global renaissance."
+    },
+    "USA-CA-Sausalito": {
+      "name": "Sausalito",
+      "coordinates": [
+        -122.4853,
+        37.8591
+      ],
+      "description": "Just across the Golden Gate, with hillside houses and a waterfront full of boats. A useful place to look back at San Francisco from a little distance."
+    },
+    "USA-CA-Yosemite": {
+      "name": "Yosemite",
+      "coordinates": [
+        -119.5383,
+        37.8651
+      ],
+      "description": "Granite walls, hanging waterfalls, and a surprisingly gentle valley floor. El Capitan does a fine job of making every human measure of scale feel provisional.",
+      "albumLabel": "Yosemite National Park, California"
+    },
+    "USA-FL-Miami": {
+      "name": "Miami",
+      "coordinates": [
+        -80.1918,
+        25.7617
+      ],
+      "description": "A Caribbean city in almost everything but its address. The Art Deco buildings in South Beach make pastel colours feel like a perfectly serious architectural choice."
+    },
+    "USA-FL-Orlando": {
+      "name": "Orlando",
+      "coordinates": [
+        -81.38,
+        28.54
+      ],
+      "description": "The theme parks get most of the attention, but the lakes are what give the city its shape. Lake Eola is a good reminder that there’s a downtown in between the attractions."
+    },
+    "USA-GA-Atlanta": {
+      "name": "Atlanta",
+      "coordinates": [
+        -84.388,
+        33.749
+      ],
+      "description": "A city with a surprising amount of tree cover for its size. The streets around Auburn Avenue hold a great deal of American history in a very small area."
+    },
+    "USA-ID-Idaho_Falls": {
+      "name": "Idaho Falls",
+      "coordinates": [
+        -112.04,
+        43.49
+      ],
+      "description": "A Snake River town with a greenbelt running through the middle of it. The water and the falls are a better introduction than the highways in and out."
+    },
+    "USA-IL-Bloomington": {
+      "name": "Bloomington",
+      "coordinates": [
+        -88.9937,
+        40.4842
+      ],
+      "description": "Half of Bloomington–Normal, a pair of towns in the middle of the Illinois prairie. Its old downtown still reads like the centre of a much smaller place."
+    },
+    "USA-IL-Champaign": {
+      "name": "Champaign",
+      "coordinates": [
+        -88.24,
+        40.12
+      ],
+      "description": "My university town, and a place where the prairie is never far from the lecture hall. The line between Champaign and Urbana is easier to find on a map than on foot."
+    },
+    "USA-IL-Chicago": {
+      "name": "Chicago",
+      "coordinates": [
+        -87.63,
+        41.88
+      ],
+      "description": "The lake gives Chicago the horizon of a coastal city. The river is the better place to see how many different ideas about skyscrapers can fit into a few blocks."
+    },
+    "USA-IL-Evanston": {
+      "name": "Evanston",
+      "coordinates": [
+        -87.69,
+        42.05
+      ],
+      "description": "A university town just north of Chicago. Northwestern’s buildings and the lakefront give it a pace quite different from the city at the other end of the train line."
+    },
+    "USA-IL-Glencoe": {
+      "name": "Glencoe",
+      "coordinates": [
+        -87.7581,
+        42.135
+      ],
+      "description": "A North Shore village and home to the Chicago Botanic Garden. The garden’s paths go from formal beds to islands and lakeshores in remarkably little distance."
+    },
+    "USA-IN-Notre_Dame": {
+      "name": "Notre Dame",
+      "coordinates": [
+        -86.24,
+        41.7
+      ],
+      "description": "A university campus near South Bend with a golden dome, a Gothic basilica, and a decidedly conspicuous interest in football. The dome is the easiest of the three to spot from a distance."
+    },
+    "USA-KY-Louisville": {
+      "name": "Louisville",
+      "coordinates": [
+        -85.76,
+        38.25
+      ],
+      "description": "An Ohio River city with a fine stock of old brick houses. Old Louisville gives the horse races and bourbon some serious competition as reasons to come."
+    },
+    "USA-NV-Las_Vegas": {
+      "name": "Las Vegas",
+      "coordinates": [
+        -115.1398,
+        36.1699
+      ],
+      "description": "A desert city whose best-known street contains a pyramid, a canal, and a small version of Paris. Architectural restraint would rather defeat the point."
+    },
+    "USA-NY-Catskills": {
+      "name": "Catskills",
+      "coordinates": [
+        -74.3,
+        42.102
+      ],
+      "description": "Wooded hills, creeks, and small towns a few hours from New York City. The light on the ridges explains why painters made so much of this part of the state."
+    },
+    "USA-NY-Hamlin_Beach": {
+      "name": "Hamlin Beach",
+      "coordinates": [
+        -77.9542,
+        43.3594
+      ],
+      "description": "A strip of beach on Lake Ontario west of Rochester. On a clear day the horizon does a convincing impression of the sea."
+    },
+    "USA-NY-New_York": {
+      "name": "New York City",
+      "coordinates": [
+        -74.01,
+        40.71
+      ],
+      "description": "A place where a single walk can run from brownstones to skyscrapers to a genuinely large park. Looking up is a good habit here, provided you’ve got out of everyone’s way first."
+    },
+    "USA-OH-Cleveland": {
+      "name": "Cleveland",
+      "coordinates": [
+        -81.69,
+        41.5
+      ],
+      "description": "A Lake Erie city with more civic grandeur than its reputation lets on. University Circle alone has enough museums and gardens to make a short stop rather optimistic."
+    },
+    "USA-TN-Nashville": {
+      "name": "Nashville",
+      "coordinates": [
+        -86.78,
+        36.16
+      ],
+      "description": "A city that takes both country music and classical architecture seriously enough to have honky-tonks and a full-scale Parthenon. An unusual pairing, but it does make Nashville easy to remember."
+    },
+    "USA-TN-Smoky_Mountains": {
+      "name": "Smoky Mountains",
+      "coordinates": [
+        -83.5,
+        35.65
+      ],
+      "description": "Layer upon layer of forested Appalachian ridges. The haze gives the mountains their name and makes it hard to tell where the farthest ridge ends."
+    },
+    "USA-TX-Austin": {
+      "name": "Austin",
+      "coordinates": [
+        -97.7431,
+        30.2672
+      ],
+      "description": "The Texas capital, with a pink granite capitol and a river through its middle. It makes a persuasive case for leaving downtown and spending part of the day by the water."
+    },
+    "USA-UT-Arches": {
+      "name": "Arches",
+      "coordinates": [
+        -109.59,
+        38.73
+      ],
+      "description": "Red sandstone cut into windows, bridges, and improbable freestanding arches. The gaps in the rock are, unusually, the main attraction.",
+      "albumLabel": "Arches National Park, Utah"
+    },
+    "USA-WA-Bainbridge_Island": {
+      "name": "Bainbridge Island",
+      "coordinates": [
+        -122.5209,
+        47.6262
+      ],
+      "description": "Short ferry ride from Seattle along the Puget Sound. Site of the first removals during the Japanese Exclusion. Also where pickleball was invented, another (less severe) tragedy."
+    },
+    "USA-WA-Bellevue": {
+      "name": "Bellevue",
+      "coordinates": [
+        -122.2015,
+        47.6101
+      ],
+      "description": "Tech hub in the Seattle metro area, something of a city in its own right."
+    },
+    "USA-WA-Seattle": {
+      "name": "Seattle",
+      "coordinates": [
+        -122.33,
+        47.61
+      ],
+      "description": "The anchoring city of the Pacific Northwest. The quads in the University of Washington are lined with unmissable gothic architecture."
+    },
+    "USA-WI-Madison": {
+      "name": "Madison",
+      "coordinates": [
+        -89.4,
+        43.07
+      ],
+      "description": "A state capital built on an isthmus between two lakes. The Capitol sits at the centre, but a walk in either direction ends at the water."
+    },
+    "USA-WY-Grand_Teton": {
+      "name": "Grand Teton",
+      "coordinates": [
+        -110.71,
+        43.79
+      ],
+      "description": "A range that rises abruptly from the flats of Jackson Hole. The lakes and the Snake River give the mountains all the foreground they could possibly need.",
+      "albumLabel": "Grand Teton National Park, Wyoming"
+    },
+    "USA-WY-Yellowstone": {
+      "name": "Yellowstone",
+      "coordinates": [
+        -110.59,
+        44.62
+      ],
+      "description": "Geysers, hot springs, and bison in a landscape that only occasionally looks settled. The steam makes even an otherwise ordinary stretch of ground worth a second look.",
+      "albumLabel": "Yellowstone National Park, Wyoming"
+    }
+  },
+  "groups": [
+    {
+      "id": "the-rockies",
+      "name": "The Rockies",
+      "members": [
+        "USA-UT",
+        "USA-ID",
+        "USA-WY"
+      ]
+    },
+    {
+      "id": "midwestern-us",
+      "name": "Midwestern US",
+      "members": [
+        "USA-WI",
+        "USA-IL",
+        "USA-IN",
+        "USA-OH"
+      ]
+    },
+    {
+      "id": "southern-us",
+      "name": "Southern US",
+      "members": [
+        "USA-KY",
+        "USA-TN",
+        "USA-GA"
+      ]
+    },
+    {
+      "id": "southern-india",
+      "name": "Southern India",
+      "members": [
+        "IND-TN",
+        "IND-KL"
+      ]
+    },
+    {
+      "id": "yucatan-peninsula",
+      "name": "Yucatan Peninsula",
+      "members": [
+        "MEX-YU",
+        "MEX-QR"
+      ]
+    }
+  ]
+}
