@@ -14,6 +14,8 @@ served from the public R2 domain. The index holds public URLs and belongs here.
 
 `locations.json` maps folder IDs to display names and coordinates in
 `[longitude, latitude]` order. Add new folders here to give each place a pin.
+Add a folder ID to `excludedAlbums` to leave it out of future indexes while
+keeping its photos in R2.
 Region overrides map two-letter folder codes to the subdivision codes in
 `regions.json`. For example, `MEX-BC` maps to Natural Earth's `BCN`.
 The `groups` entries combine subdivisions under one globe pin. Each member

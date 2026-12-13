@@ -27,12 +27,12 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=languages" />
-  <link rel="stylesheet" href="../assets/css/explorer.css" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=page-tools" />
+  <link rel="stylesheet" href="../assets/css/explorer.css?v=viewer" />
   <script src="../assets/js/site.js?v=languages" defer></script>
   <script src="../assets/vendor/d3-array.min.js" defer></script>
   <script src="../assets/vendor/d3-geo.min.js" defer></script>
-  <script src="../assets/js/explorer.js?v=languages" defer></script>
+  <script src="../assets/js/explorer.js?v=album-refresh" defer></script>
 </head>
 
 <body>
@@ -98,6 +98,13 @@
         <p class="explorer-status" role="status">भूपट उद्घाट्यते…</p>
       </section>
       <section class="explorer-album" aria-label="छायाचित्राणि" hidden></section>
+      <dialog class="explorer-viewer">
+        <button class="explorer-viewer-close" type="button" autofocus><span aria-hidden="true">×</span></button>
+        <div class="explorer-viewer-image"></div>
+        <p class="explorer-viewer-status" role="status"></p>
+        <button class="explorer-viewer-prev" type="button"><span aria-hidden="true">‹</span></button>
+        <button class="explorer-viewer-next" type="button"><span aria-hidden="true">›</span></button>
+      </dialog>
       <noscript><p>भूपटं द्रष्टुं JavaScript सक्रियं कुरुत।</p></noscript>
     </main>
 

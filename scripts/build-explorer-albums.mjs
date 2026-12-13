@@ -21,12 +21,13 @@ if (listing.IsTruncated) throw new Error("The listing is incomplete. Export all 
 
 const data = new URL("../data/explorer/", import.meta.url);
 const catalog = JSON.parse(await readFile(new URL("locations.json", data), "utf8"));
+const excludedAlbums = new Set(catalog.excludedAlbums);
 const folders = new Map();
 const image = /\.(?:avif|webp|jpe?g|png|gif|heic|heif|tiff?|bmp)$/i;
 for (const key of new Set(keys)) {
   const parts = key.split("/");
   const folder = parts.find((part, index) => index < parts.length - 1 && /^[A-Z]{3}-[A-Z]{2}-.+$/.test(part));
-  if (!folder || !image.test(parts.at(-1)) || parts.some((part) => part === "." || part === "..")) continue;
+  if (!folder || excludedAlbums.has(folder) || !image.test(parts.at(-1)) || parts.some((part) => part === "." || part === "..")) continue;
   if (!folders.has(folder)) folders.set(folder, []);
   folders.get(folder).push(key);
 }

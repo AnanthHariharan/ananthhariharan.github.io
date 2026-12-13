@@ -60,7 +60,8 @@ h1, h2, h3, h4, h5, h6, .pub-title { text-transform: none; font-weight: 700; }
 }
 .about-site { max-width: 60ch; line-height: 1.8; }
 .about-site p + p { margin-top: 1.35rem; }
-.page-tools { position: fixed; top: 1rem; right: 1rem; z-index: 10; display: flex; gap: .65rem; }
+.cb-page { position: relative; }
+.page-tools { position: absolute; top: 1rem; right: 1rem; z-index: 10; display: flex; gap: .65rem; }
 .page-tools button { border: 0; padding: .25rem; background: transparent; color: var(--sidebar-color); font: 1.5rem/1 Georgia, serif; cursor: pointer; }
 .page-tools button:disabled { opacity: .6; cursor: default; }
 .page-tools button:focus-visible, .directory summary:focus-visible { outline: 2px solid var(--sidebar-color); outline-offset: 4px; }

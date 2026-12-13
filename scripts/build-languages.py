@@ -75,7 +75,14 @@ def render(source, page, lang, strings):
             "Email": "email", "Skip to content": "skip", "Publication": "publication",
             "Presentation": "presentation", "Website": "website", "Paper": "paper",
         }
-        html = re.sub(r'>([^<>]+)</a>', lambda m: f'>{escape(strings[common[m[1]]])}</a>' if m[1] in common else m[0], html)
+        def translate_link(match):
+            label, _, suffix = match[1].partition(" (")
+            if label not in common:
+                return match[0]
+            translated = strings[common[label]] + (" (" + suffix if suffix else "")
+            return f'>{escape(translated)}</a>'
+
+        html = re.sub(r'>([^<>]+)</a>', translate_link, html)
         html = translate_body(html, strings)
         labels = {
             "Primary": "primary", "Social links": "social", "Ananth Hariharan, home": "homeLabel",
@@ -129,7 +136,11 @@ for page in PAGES:
     for lang, strings in catalogs.items():
         save(ROOT / ("" if lang == "en" else lang) / template.name, render(source, page, lang, strings))
 
-dynamic_keys = ("photographs", "back", "noRegions", "noCoords", "noBoundary", "mapError", "atlasError", "photoAlt", "openPhoto")
+dynamic_keys = (
+    "photographs", "back", "noRegions", "noCoords", "noBoundary", "mapError",
+    "atlasError", "photoAlt", "openPhoto", "viewer", "viewerClose", "viewerPrev",
+    "viewerNext", "viewerError",
+)
 explorer = json.loads((ROOT / "data/explorer/locations.json").read_text())
 albums = json.loads((ROOT / "data/explorer/r2-albums.json").read_text())["places"]
 place_ids = {album["id"] for album in albums}

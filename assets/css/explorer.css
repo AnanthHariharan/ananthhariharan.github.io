@@ -101,3 +101,65 @@ html[data-theme="dark"] .explorer {
 }
 
 .atlas-leaders { fill: none; stroke: var(--atlas-accent); stroke-width: .8px; }
+
+.explorer-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+.explorer-photo:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
+
+html:has(.explorer-viewer[open]) { overflow: hidden; }
+.explorer-viewer {
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 100rem);
+  max-width: none;
+  max-height: none;
+  padding: 3.25rem 2.75rem;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: #fff;
+}
+.explorer-viewer::backdrop { background: rgb(17 18 15 / 94%); }
+.explorer-viewer-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 7rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+.explorer-viewer-status { margin: 0; text-align: center; }
+.explorer-viewer-status:empty { display: none; }
+.explorer-viewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  background: #20211de8;
+  color: inherit;
+  font: 1.75rem/1 Georgia, serif;
+  cursor: pointer;
+}
+.explorer-viewer button:is(:hover, :focus-visible) { border-color: currentColor; }
+.explorer-viewer-close { top: .2rem; right: 0; }
+.explorer-viewer-prev, .explorer-viewer-next { top: 50%; transform: translateY(-50%); }
+.explorer-viewer-prev { left: 0; }
+.explorer-viewer-next { right: 0; }
+
+@media (max-width: 40rem) {
+  .explorer-viewer { padding-inline: 0; padding-bottom: 3.75rem; }
+  .explorer-viewer-prev, .explorer-viewer-next { top: auto; bottom: .25rem; transform: none; }
+}

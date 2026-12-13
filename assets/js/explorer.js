@@ -8,11 +8,18 @@
   const status = root.querySelector(".explorer-status");
   const crumbs = root.querySelector(".explorer-crumbs");
   const album = root.querySelector(".explorer-album");
+  const viewer = root.querySelector(".explorer-viewer");
+  const viewerImage = viewer.querySelector(".explorer-viewer-image");
+  const viewerStatus = viewer.querySelector(".explorer-viewer-status");
+  const viewerClose = viewer.querySelector(".explorer-viewer-close");
+  const viewerPrev = viewer.querySelector(".explorer-viewer-prev");
+  const viewerNext = viewer.querySelector(".explorer-viewer-next");
   const intro = root.querySelector(".explorer-intro");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const lang = document.documentElement.lang;
   const siteRoot = new URL(document.documentElement.dataset.siteRoot || "./", document.baseURI);
   const data = new URL("data/explorer/", siteRoot);
+  const release = new URL(document.currentScript.src).search;
   const svgNS = "http://www.w3.org/2000/svg";
   const regionCode = /^([A-Z]{3}-[A-Z]{2})-.+$/;
 
@@ -20,7 +27,10 @@
   let width = 0, height = 0, activeRegion = null, activePlace = null;
   let rotation = [-14, -23], zoom = 1;
   let cameraFrame, finishFlight, routeVersion = 0, drag;
+  let spinFrame;
+  let spinPaused = false;
   let messages = {};
+  let viewedPlace, viewedIndex;
 
   function message(key, fallback, fields = {}) {
     return (messages[key] || fallback).replace(/\{(\w+)\}/g, (_, name) => fields[name]);
@@ -125,6 +135,27 @@
     if (atlas.dataset.view !== "region") positionPins(projection, regions, [-rotation[0], -rotation[1]]);
   }
 
+  function pauseSpin() {
+    spinPaused = true;
+    cancelAnimationFrame(spinFrame);
+  }
+
+  function startSpin() {
+    if (spinPaused || still.matches || activeRegion) return;
+    let previous = performance.now();
+    function tick(now) {
+      if (spinPaused || still.matches || activeRegion) return;
+      const elapsed = now - previous;
+      if (elapsed >= 1000 / 30) {
+        rotation[0] = (rotation[0] + Math.min(elapsed, 50) * 0.003) % 360;
+        previous = now;
+        drawGlobe();
+      }
+      spinFrame = requestAnimationFrame(tick);
+    }
+    spinFrame = requestAnimationFrame(tick);
+  }
+
   function stopFlight() {
     cancelAnimationFrame(cameraFrame);
     finishFlight?.();
@@ -159,7 +190,8 @@
   function drawRegion(group) {
     const codes = new Set(group.members.map((id) => {
       const [country, code] = id.split("-");
-      return `${country}-${locations.regions[id]?.boundary || code}`;
+      const mapping = locations.regions[id];
+      return `${mapping?.boundaryCountry || country}-${mapping?.boundary || code}`;
     }));
     const selected = boundaries.filter(({ properties: p }) => codes.has(`${p.country}-${p.code}`));
     const pointFeatures = group.places.filter((place) => place.coordinates).map((place) => ({
@@ -196,6 +228,70 @@
     }
   }
 
+  function photoUrl(photo, width) {
+    const url = new URL(photo.full);
+    return new URL(
+      `/cdn-cgi/image/width=${width},quality=76,format=webp,metadata=none${url.pathname}`,
+      url.origin,
+    ).href;
+  }
+
+  function photoAlt(place, photo, index) {
+    return photo.alt || message("photoAlt", "{place}, photograph {number}", { place: place.name, number: index + 1 });
+  }
+
+  function viewPhoto(place, index) {
+    viewedPlace = place;
+    viewedIndex = index;
+    const photo = place.photos[index];
+    const image = document.createElement("img");
+    image.alt = photoAlt(place, photo, index);
+    image.decoding = "async";
+    const thumbnail = photo.thumb || photoUrl(photo, 720);
+    let usingThumbnail = false;
+    image.addEventListener("error", () => {
+      if (!usingThumbnail) {
+        usingThumbnail = true;
+        image.src = thumbnail;
+      } else if (image.isConnected) {
+        image.hidden = true;
+        viewerStatus.textContent = message("viewerError", "This photograph could not be loaded.");
+      }
+    });
+    image.src = photoUrl(photo, 1600);
+    viewerImage.replaceChildren(image);
+    viewerStatus.textContent = "";
+    viewerPrev.hidden = viewerNext.hidden = place.photos.length < 2;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  function stepPhoto(offset) {
+    const count = viewedPlace.photos.length;
+    if (count > 1) viewPhoto(viewedPlace, (viewedIndex + offset + count) % count);
+  }
+
+  function initViewer() {
+    viewer.setAttribute("aria-label", message("viewer", "Photo viewer"));
+    viewerClose.setAttribute("aria-label", message("viewerClose", "Close viewer"));
+    viewerPrev.setAttribute("aria-label", message("viewerPrev", "Previous photograph"));
+    viewerNext.setAttribute("aria-label", message("viewerNext", "Next photograph"));
+    viewerClose.addEventListener("click", () => viewer.close());
+    viewerPrev.addEventListener("click", () => stepPhoto(-1));
+    viewerNext.addEventListener("click", () => stepPhoto(1));
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      stepPhoto(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    viewer.addEventListener("close", () => {
+      viewerImage.replaceChildren();
+      viewerStatus.textContent = "";
+    });
+  }
+
   function showAlbum(place, group) {
     album.hidden = false;
     const regionName = messages.region?.[place.region] || locations.regions[place.region]?.name;
@@ -214,22 +310,20 @@
     const gallery = document.createElement("div");
     gallery.className = "explorer-gallery";
     for (const [i, photo] of place.photos.entries()) {
-      const anchor = document.createElement("a");
-      anchor.href = photo.full;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "explorer-photo";
+      button.addEventListener("click", () => viewPhoto(place, i));
       const image = document.createElement("img");
-      const url = new URL(photo.full);
-      image.src = photo.thumb || new URL(
-        `/cdn-cgi/image/width=720,quality=76,format=webp,metadata=none${url.pathname}`,
-        url.origin,
-      ).href;
+      image.src = photo.thumb || photoUrl(photo, 720);
       image.loading = i < 4 ? "eager" : "lazy";
       image.decoding = "async";
-      image.alt = photo.alt || message("photoAlt", "{place}, photograph {number}", { place: place.name, number: i + 1 });
+      image.alt = photoAlt(place, photo, i);
       image.addEventListener("error", () => {
-        anchor.replaceChildren(message("openPhoto", "Open photograph {number}", { number: i + 1 }));
+        button.replaceChildren(message("openPhoto", "Open photograph {number}", { number: i + 1 }));
       }, { once: true });
-      anchor.append(image);
-      gallery.append(anchor);
+      button.append(image);
+      gallery.append(button);
     }
     album.replaceChildren(summary, gallery);
     crumbs.replaceChildren(link(message("photographs", "Explorer")), link(group.name, group.id));
@@ -237,6 +331,7 @@
   }
 
   async function route() {
+    if (viewer.open) viewer.close();
     const version = ++routeVersion;
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ""; }
@@ -246,6 +341,7 @@
     activePlace = places.get(id) || null;
     activeRegion = regionGroups.get(activePlace?.region || id) || null;
     const group = activeRegion;
+    if (group) pauseSpin();
     intro.hidden = Boolean(group);
     crumbs.hidden = !group;
     atlas.hidden = Boolean(activePlace);
@@ -313,6 +409,8 @@
   }
 
   function enableDrag() {
+    stage.addEventListener("focusin", pauseSpin);
+    stage.addEventListener("wheel", pauseSpin, { passive: true });
     stage.addEventListener("keydown", (event) => {
       if (activeRegion) return;
       const offsets = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 15], ArrowDown: [0, -15] };
@@ -324,6 +422,7 @@
       drawGlobe();
     });
     stage.addEventListener("pointerdown", (event) => {
+      pauseSpin();
       if (activeRegion || !event.isPrimary || event.button !== 0 || event.target.closest("a")) return;
       stopFlight();
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, rotation: [...rotation] };
@@ -343,12 +442,12 @@
 
   async function initialize() {
     const localization = lang === "en" ? Promise.resolve({}) :
-      json(new URL(`data/i18n/${lang}-explorer.json`, siteRoot));
+      json(new URL(`data/i18n/${lang}-explorer.json${release}`, siteRoot));
     const stringsReady = localization.then((strings) => { messages = strings; });
     const [catalog, map, photoIndex] = await Promise.all([
-      json(new URL("locations.json", data)),
+      json(new URL(`locations.json${release}`, data)),
       json(new URL("world.json", data)),
-      json(new URL("r2-albums.json", data)),
+      json(new URL(`r2-albums.json${release}`, data)),
       stringsReady,
     ]);
     locations = catalog;
@@ -384,10 +483,12 @@
     }
     const initial = regions.find((group) => group.id === "USA-CA") || regions.find((group) => group.coordinates);
     if (initial?.coordinates) rotation = [-initial.coordinates[0] + 25, -25];
+    initViewer();
     enableDrag();
     new ResizeObserver(resize).observe(stage);
     addEventListener("hashchange", route);
     await route();
+    startSpin();
   }
 
   initialize().catch((error) => {
