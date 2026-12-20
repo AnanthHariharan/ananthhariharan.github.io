@@ -148,12 +148,13 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 .essay-body p { margin: 0 0 1.2rem; line-height: 1.8; }
-.essay-pdf {
-  display: block;
-  width: 100%;
-  min-height: 75vh;
-  border: 0;
+.essay-body :is([lang="sa"], :lang(sa-Deva)) {
+  font-family: "Noto Serif Devanagari", "Kohinoor Devanagari", Mangal, serif;
 }
-@media (max-width: 42rem) {
-  .essay-pdf { display: none; }
+.essay-body .sanskrit-verse {
+  margin: 1.75rem 0 .35rem;
+  font-size: 1.125em;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
 }
+.essay-body .sanskrit-transliteration { line-height: 1.65; }

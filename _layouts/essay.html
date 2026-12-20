@@ -13,12 +13,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="{{ "/assets/css/classical.css" | relative_url }}" />
   <link rel="stylesheet" href="{{ "/assets/css/commonplace.css" | relative_url }}" />
   <link rel="stylesheet" href="{{ "/assets/css/sections.css" | relative_url }}" />
-  <link rel="stylesheet" href="{{ "/assets/css/site.css?v=essays" | relative_url }}" />
+  <link rel="stylesheet" href="{{ "/assets/css/site.css?v=sanskrit-essays" | relative_url }}" />
   <script src="{{ "/assets/js/site.js?v=languages" | relative_url }}" defer></script>
 </head>
 
@@ -79,7 +79,6 @@
         {{ content }}
         {% if page.pdf %}
           <p><a href="{{ page.pdf | relative_url }}">Read the original PDF</a></p>
-          <object class="essay-pdf" data="{{ page.pdf | relative_url }}" type="application/pdf" aria-label="{{ page.title | escape }}"></object>
         {% endif %}
       </article>
     </main>

@@ -42,6 +42,21 @@ The filename becomes the page slug. Jekyll builds the essay page and adds
 its title to the Essays index in every language edition. The essays share
 their original language across those indexes.
 
+Write Sanskrit directly in UTF-8. In an essay, place the language and style
+attributes on the line immediately below each paragraph. Use `sa-Deva` for
+Devanagari and `sa-Latn` for transliteration.
+
+```markdown
+भज गोविन्दम् ।
+{: lang="sa-Deva" .sanskrit-verse}
+
+bhaja govindam.
+{: lang="sa-Latn" .sanskrit-transliteration}
+```
+
+For an inline passage, use `<span lang="sa-Deva">…</span>` or
+`<span lang="sa-Latn">…</span>`.
+
 Preview the full site with `jekyll serve --host 127.0.0.1 --port 8765` from the
 repository root. The Essays pages need a Jekyll build to resolve their links.
 
