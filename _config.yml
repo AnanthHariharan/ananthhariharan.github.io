@@ -11,3 +11,4 @@ defaults:
       type: essays
     values:
       layout: essay
+      index_order: 100

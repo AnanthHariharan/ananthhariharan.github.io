@@ -1,5 +1,6 @@
 ---
 title: "On the Revolutionary Class"
+index_order: 2
 ---
 
 Revolutions identify as movements by the people and for the people. Indispensable to this is the characterisation of its leaders as ordinary members of the public whilst maintaining their opponents – the ruling elite – as an alien breed whose existence depends on the exploitation of ‘the people’. The veracity of the latter claim aside, the former is often disingenuous.

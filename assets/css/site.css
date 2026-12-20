@@ -137,8 +137,10 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
 }
 
 .essay-index {
-  margin: 0;
-  padding: 0;
+  max-width: 65ch;
+  margin: 1.7rem 0 0;
+  border-top: 1px solid var(--color-divider);
+  padding: 1.2rem 0 0;
   list-style: none;
 }
 .essay-index li + li { margin-top: .75rem; }

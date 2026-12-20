@@ -1,5 +1,6 @@
 ---
 title: "The Agentic Paradigm"
+index_order: 1
 ---
 
 A previous round of AI development commoditised building application interfaces. The current one questions the very need for them. Increasingly capable agents are becoming trusted intermediaries to execute a user’s wishes end-to-end. Given the magnitude of this paradigm shift, it will take time (in years) for it to become the global default. But the future where the majority of software is accessed through agents is nearly inevitable.
