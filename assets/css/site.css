@@ -162,3 +162,17 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
 }
 .essay-body .sanskrit-transliteration { margin-bottom: .6rem; line-height: 1.65; }
 .essay-body .sanskrit-translation { font-style: italic; font-weight: 400; }
+
+.essay-layer-stack {
+  display: grid;
+  gap: .25rem;
+  width: min(100%, 18rem);
+  margin: 1.25rem auto;
+  padding: 0;
+  list-style: none;
+}
+.essay-layer-stack li {
+  border: 1px solid currentColor;
+  padding: .5rem .75rem;
+  text-align: center;
+}
