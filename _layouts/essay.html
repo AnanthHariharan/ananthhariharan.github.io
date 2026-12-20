@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Ananth Hariharan" />
+  <title>{{ page.title | escape }} — Ananth Hariharan</title>
+
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+
+  <link rel="icon" href="{{ "/white-knot.png" | relative_url }}" type="image/png" />
+  <link rel="apple-touch-icon" href="{{ "/white-knot.png" | relative_url }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ "/assets/css/classical.css" | relative_url }}" />
+  <link rel="stylesheet" href="{{ "/assets/css/commonplace.css" | relative_url }}" />
+  <link rel="stylesheet" href="{{ "/assets/css/sections.css" | relative_url }}" />
+  <link rel="stylesheet" href="{{ "/assets/css/site.css?v=essays" | relative_url }}" />
+  <script src="{{ "/assets/js/site.js?v=languages" | relative_url }}" defer></script>
+</head>
+
+<body>
+
+  <div class="cb-page">
+
+    <div class="cb-rail">
+      <nav class="directory" aria-label="Primary">
+      <a class="directory-mark" href="{{ "/" | relative_url }}" aria-label="Ananth Hariharan, home">
+        <img class="mark-light mark-default" src="{{ "/white-knot.png" | relative_url }}" width="72" height="72" alt="" />
+        <img class="mark-light mark-hover" src="{{ "/ah-white.png" | relative_url }}" width="72" height="72" alt="" />
+        <img class="mark-dark mark-default" src="{{ "/black-knot.png" | relative_url }}" width="72" height="72" alt="" />
+        <img class="mark-dark mark-hover" src="{{ "/ah-black.png" | relative_url }}" width="72" height="72" alt="" />
+      </a>
+      <ul class="directory-links">
+          <li><a href="{{ "/essays.html" | relative_url }}">Essays</a></li>
+          <li><a href="{{ "/research.html" | relative_url }}">Research</a></li>
+          <li><a href="{{ "/projects.html" | relative_url }}">Projects</a></li>
+          <li><a href="{{ "/books.html" | relative_url }}">Books</a></li>
+          <li><a href="{{ "/photographs.html" | relative_url }}">Explorer</a></li>
+      </ul>
+      <div class="directory-footer">
+        <a href="{{ "/Ananth-Resume.pdf" | relative_url }}">CV</a>
+        <details class="social-menu">
+          <summary>Dongle</summary>
+          <div class="social-popup" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/ananthh/">LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=rYv1ta8AAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://x.com/ananthhar">Twitter</a>
+            <a href="https://www.instagram.com/ananthhar/">Instagram</a>
+            <a href="mailto:ananthhariharan1@gmail.com">Email</a>
+          </div>
+        </details>
+        <a href="{{ "/about.html" | relative_url }}">©MMXXVI</a>
+      </div>
+    </nav>
+    </div>
+
+    <!-- Display:start -->
+    <div class="page-tools" aria-label="Display settings">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-dark="Switch to dark mode" data-light="Switch to light mode" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <details class="language-menu">
+        <summary aria-label="Choose language for the Essays index"><span aria-hidden="true">🌐︎</span></summary>
+        <div class="language-options">
+        <a href="/essays.html" lang="en" hreflang="en">English</a>
+        <a href="/fr/essays.html" lang="fr" hreflang="fr">Français</a>
+        <a href="/sa/essays.html" lang="sa" hreflang="sa">संस्कृतम्</a>
+        <a href="/ta/essays.html" lang="ta" hreflang="ta">தமிழ்</a>
+        <a href="/hi/essays.html" lang="hi" hreflang="hi">हिन्दी</a>
+        </div>
+      </details>
+    </div>
+    <!-- Display:end -->
+    <main class="cb-main">
+      <article class="essay-body">
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+        {% if page.pdf %}
+          <p><a href="{{ page.pdf | relative_url }}">Read the original PDF</a></p>
+          <object class="essay-pdf" data="{{ page.pdf | relative_url }}" type="application/pdf" aria-label="{{ page.title | escape }}"></object>
+        {% endif %}
+      </article>
+    </main>
+
+  </div>
+
+</body>
+</html>

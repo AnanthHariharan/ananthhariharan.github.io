@@ -135,3 +135,25 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
   --font-heading: var(--body-font);
   --font-body: var(--body-font);
 }
+
+.essay-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.essay-index li + li { margin-top: .75rem; }
+.essay-body { max-width: 65ch; }
+.essay-body h1 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.essay-body p { margin: 0 0 1.2rem; line-height: 1.8; }
+.essay-pdf {
+  display: block;
+  width: 100%;
+  min-height: 75vh;
+  border: 0;
+}
+@media (max-width: 42rem) {
+  .essay-pdf { display: none; }
+}

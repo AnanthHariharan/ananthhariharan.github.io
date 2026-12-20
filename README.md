@@ -35,6 +35,16 @@ Windows:
 git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
 ```
 
+## Essays
+
+Add a Markdown file under `_essays/` with a `title` in its YAML front matter.
+The filename becomes the page slug. Jekyll builds the essay page and adds
+its title to the Essays index in every language edition. The essays share
+their original language across those indexes.
+
+Preview the full site with `jekyll serve --host 127.0.0.1 --port 8765` from the
+repository root. The Essays pages need a Jekyll build to resolve their links.
+
 ## Language editions
 
 The main site has English, French, Sanskrit, Tamil, and Hindi editions.

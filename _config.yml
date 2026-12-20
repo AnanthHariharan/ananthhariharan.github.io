@@ -1,0 +1,13 @@
+url: https://ananth.hariharan.uk
+
+collections:
+  essays:
+    output: true
+    permalink: /essays/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: essays
+    values:
+      layout: essay
