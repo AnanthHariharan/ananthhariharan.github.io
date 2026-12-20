@@ -25,7 +25,8 @@
 
   let locations, regions, regionGroups, places, boundaries, world;
   let width = 0, height = 0, activeRegion = null, activePlace = null;
-  let rotation = [-14, -23], zoom = 1;
+  // Orthographic rotation uses the negative longitude and latitude of the center.
+  let rotation = [-105, -35], zoom = 1;
   let cameraFrame, finishFlight, routeVersion = 0, drag;
   let spinFrame;
   let spinPaused = false;
@@ -191,9 +192,10 @@
     const codes = new Set(group.members.map((id) => {
       const [country, code] = id.split("-");
       const mapping = locations.regions[id];
+      if (mapping?.boundaryCountry && !mapping.boundary) return mapping.boundaryCountry;
       return `${mapping?.boundaryCountry || country}-${mapping?.boundary || code}`;
     }));
-    const selected = boundaries.filter(({ properties: p }) => codes.has(`${p.country}-${p.code}`));
+    const selected = boundaries.filter(({ properties: p }) => codes.has(p.country) || codes.has(`${p.country}-${p.code}`));
     const pointFeatures = group.places.filter((place) => place.coordinates).map((place) => ({
       type: "Feature", properties: {}, geometry: { type: "Point", coordinates: place.coordinates },
     }));
@@ -481,8 +483,6 @@
       const coordinates = group.places.flatMap((place) => place.coordinates ? [place.coordinates] : []);
       group.coordinates = coordinates.length ? d3.geoCentroid({ type: "MultiPoint", coordinates }) : null;
     }
-    const initial = regions.find((group) => group.id === "USA-CA") || regions.find((group) => group.coordinates);
-    if (initial?.coordinates) rotation = [-initial.coordinates[0] + 25, -25];
     initViewer();
     enableDrag();
     new ResizeObserver(resize).observe(stage);

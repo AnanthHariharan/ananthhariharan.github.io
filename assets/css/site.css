@@ -25,7 +25,9 @@ html[data-theme="dark"] {
 
 h1, h2, h3, h4, h5, h6, .pub-title { text-transform: none; font-weight: 700; }
 
-.home-layout { position: relative; min-height: 100vh; padding-top: 4rem; }
+body { font-size: .9375rem; }
+
+.home-layout { min-height: 100vh; padding-top: 4rem; }
 .directory { display: flex; flex-direction: column; align-items: flex-start; min-height: calc(100vh - 8rem); }
 .directory .directory-links a, .directory .directory-footer > a, .directory .directory-footer > span, .directory .directory-footer summary {
   font-family: var(--body-font);

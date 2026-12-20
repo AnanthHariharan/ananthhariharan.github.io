@@ -250,6 +250,6 @@ viewerClose = Fermer la visionneuse
 viewerPrev = Photo précédente
 viewerNext = Photo suivante
 viewerError = Impossible de charger cette photo.
-region.UAE-AZ = Émirat d’Abou Dabi
+region.UAE-AZ = Émirats arabes unis
 place.UAE-AZ-Abu_Dhabi = Abou Dabi
 note.UAE-AZ-Abu_Dhabi = L’Abu d’un Dhabi, ce n’est pas aussi un Dhabi ?

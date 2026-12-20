@@ -250,6 +250,6 @@ viewerClose = புகைப்படக் காட்சியை மூட�
 viewerPrev = முந்தைய புகைப்படம்
 viewerNext = அடுத்த புகைப்படம்
 viewerError = இந்தப் புகைப்படத்தை ஏற்ற முடியவில்லை.
-region.UAE-AZ = அபுதாபி அமீரகம்
+region.UAE-AZ = ஐக்கிய அரபு அமீரகம்
 place.UAE-AZ-Abu_Dhabi = அபுதாபி
 note.UAE-AZ-Abu_Dhabi = ஒரு தாபியின் அபுவும் ஒரு தாபிதானே?

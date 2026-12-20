@@ -250,6 +250,6 @@ viewerClose = तस्वीर दर्शक बंद करें
 viewerPrev = पिछली तस्वीर
 viewerNext = अगली तस्वीर
 viewerError = यह तस्वीर लोड नहीं हो सकी।
-region.UAE-AZ = अबू धाबी अमीरात
+region.UAE-AZ = संयुक्त अरब अमीरात
 place.UAE-AZ-Abu_Dhabi = अबू धाबी
 note.UAE-AZ-Abu_Dhabi = क्या किसी धाबी का अबू भी ख़ुद एक धाबी नहीं होता?

@@ -18,6 +18,8 @@ Add a folder ID to `excludedAlbums` to leave it out of future indexes while
 keeping its photos in R2.
 Region overrides map two-letter folder codes to the subdivision codes in
 `regions.json`. For example, `MEX-BC` maps to Natural Earth's `BCN`.
+Set `boundaryCountry` without a `boundary` code to highlight every subdivision
+in that country.
 The `groups` entries combine subdivisions under one globe pin. Each member
 keeps its own boundary and contributes its places to the shared map.
 An album without coordinates remains reachable through the region or place list.

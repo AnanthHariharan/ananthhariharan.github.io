@@ -250,6 +250,6 @@ viewerClose = दर्शकं पिधत्त
 viewerPrev = पूर्वं छायाचित्रम्
 viewerNext = अग्रिमं छायाचित्रम्
 viewerError = इदं छायाचित्रं दर्शयितुं न शक्यते।
-region.UAE-AZ = अबू धाबी-प्रान्तः
+region.UAE-AZ = संयुक्तारब-अमीराताः
 place.UAE-AZ-Abu_Dhabi = अबू धाबी
 note.UAE-AZ-Abu_Dhabi = धाबिनः पिता किमपरः धाबी न भवति?
