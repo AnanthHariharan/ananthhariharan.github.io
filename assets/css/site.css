@@ -151,10 +151,14 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
 .essay-body :is([lang="sa"], :lang(sa-Deva)) {
   font-family: "Noto Serif Devanagari", "Kohinoor Devanagari", Mangal, serif;
 }
+.essay-body :is(.sanskrit-verse, .sanskrit-transliteration, .sanskrit-translation) {
+  text-align: center;
+}
 .essay-body .sanskrit-verse {
   margin: 1.75rem 0 .35rem;
   font-size: 1.125em;
   line-height: 1.85;
   overflow-wrap: anywhere;
 }
-.essay-body .sanskrit-transliteration { line-height: 1.65; }
+.essay-body .sanskrit-transliteration { margin-bottom: .6rem; line-height: 1.65; }
+.essay-body .sanskrit-translation { font-style: italic; font-weight: 400; }

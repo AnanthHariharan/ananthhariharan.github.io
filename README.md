@@ -44,7 +44,8 @@ their original language across those indexes.
 
 Write Sanskrit directly in UTF-8. In an essay, place the language and style
 attributes on the line immediately below each paragraph. Use `sa-Deva` for
-Devanagari and `sa-Latn` for transliteration.
+Devanagari and `sa-Latn` for transliteration. Mark the English translation
+with `.sanskrit-translation` to center and italicize it.
 
 ```markdown
 भज गोविन्दम् ।
@@ -52,6 +53,9 @@ Devanagari and `sa-Latn` for transliteration.
 
 bhaja govindam.
 {: lang="sa-Latn" .sanskrit-transliteration}
+
+Worship Govinda.
+{: .sanskrit-translation}
 ```
 
 For an inline passage, use `<span lang="sa-Deva">…</span>` or
