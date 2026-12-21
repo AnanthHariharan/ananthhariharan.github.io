@@ -253,3 +253,12 @@ viewerError = इदं छायाचित्रं दर्शयितु�
 region.UAE-AZ = संयुक्तारब-अमीराताः
 place.UAE-AZ-Abu_Dhabi = अबू धाबी
 note.UAE-AZ-Abu_Dhabi = धाबिनः पिता किमपरः धाबी न भवति?
+
+filter.categories = वर्गाः
+filter.tech = प्रौद्योगिकी
+filter.governance = शासनम्
+filter.advaita = अद्वैतग्रन्थाः
+filter.finance = वित्तम्
+filter.sanskrit = संस्कृतम्
+filter.all = सर्वम्
+filter.empty = अस्मिन् वर्गे अधुना कापि प्रविष्टिर्नास्ति।

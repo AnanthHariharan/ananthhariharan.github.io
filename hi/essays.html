@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=essay-index" />
-  <script src="../assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=category-filters" />
+  <script src="../assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -86,7 +86,17 @@
     <!-- Display:end -->
     <main class="cb-main">
       <p class="section-intro" data-i18n="essays.intro">मैं कृत्रिम बुद्धिमत्ता, दर्शन, अध्यात्म और ऐसी दूसरी बातों पर लिखता हूँ जो मेरी जिज्ञासा जगाती हैं।</p>
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">श्रेणियाँ</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">तकनीक</button>
+          <button type="button" data-category="governance" aria-pressed="false" data-filter-label="governance">शासन</button>
+          <button type="button" data-category="advaita" aria-pressed="false" data-filter-label="advaita">अद्वैत की रचनाएँ</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">सभी</button>
+        </div>
+      </div>
       {% include essay-index.html %}
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>इस श्रेणी में अभी कोई प्रविष्टि नहीं है।</p>
     </main>
 
   </div>

@@ -178,3 +178,39 @@ html:is(:lang(sa), :lang(hi), :lang(ta)) {
   padding: .5rem .75rem;
   text-align: center;
 }
+
+.category-filter {
+  max-width: 65ch;
+  margin-top: 1.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-divider);
+}
+.category-filter [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.category-filter button {
+  padding: .25rem .75rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.category-filter button:hover,
+.category-filter button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.category-filter button[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.category-filter:not([hidden]) + .essay-index,
+.category-filter:not([hidden]) + .research-list {
+  margin-top: 1.2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.category-empty { margin-top: 1.2rem; }

@@ -253,3 +253,12 @@ viewerError = यह तस्वीर लोड नहीं हो सकी�
 region.UAE-AZ = संयुक्त अरब अमीरात
 place.UAE-AZ-Abu_Dhabi = अबू धाबी
 note.UAE-AZ-Abu_Dhabi = क्या किसी धाबी का अबू भी ख़ुद एक धाबी नहीं होता?
+
+filter.categories = श्रेणियाँ
+filter.tech = तकनीक
+filter.governance = शासन
+filter.advaita = अद्वैत की रचनाएँ
+filter.finance = वित्त
+filter.sanskrit = संस्कृत
+filter.all = सभी
+filter.empty = इस श्रेणी में अभी कोई प्रविष्टि नहीं है।

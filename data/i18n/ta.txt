@@ -253,3 +253,12 @@ viewerError = இந்தப் புகைப்படத்தை ஏற்�
 region.UAE-AZ = ஐக்கிய அரபு அமீரகம்
 place.UAE-AZ-Abu_Dhabi = அபுதாபி
 note.UAE-AZ-Abu_Dhabi = ஒரு தாபியின் அபுவும் ஒரு தாபிதானே?
+
+filter.categories = வகைகள்
+filter.tech = தொழில்நுட்பம்
+filter.governance = ஆட்சி
+filter.advaita = அத்வைதப் படைப்புகள்
+filter.finance = நிதி
+filter.sanskrit = சமஸ்கிருதம்
+filter.all = அனைத்தும்
+filter.empty = இந்த வகையில் இன்னும் பதிவுகள் இல்லை.

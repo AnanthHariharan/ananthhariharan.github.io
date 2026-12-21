@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=essay-index" />
-  <script src="../assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=category-filters" />
+  <script src="../assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -86,7 +86,17 @@
     <!-- Display:end -->
     <main class="cb-main">
       <p class="section-intro" data-i18n="essays.intro">J’écris sur l’intelligence artificielle, la philosophie, la spiritualité et tout ce qui éveille ma curiosité.</p>
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">Catégories</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">Tech</button>
+          <button type="button" data-category="governance" aria-pressed="false" data-filter-label="governance">Gouvernance</button>
+          <button type="button" data-category="advaita" aria-pressed="false" data-filter-label="advaita">Œuvres de l’Advaita</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">Tout</button>
+        </div>
+      </div>
       {% include essay-index.html %}
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>Aucune entrée dans cette catégorie pour le moment.</p>
     </main>
 
   </div>

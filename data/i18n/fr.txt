@@ -253,3 +253,12 @@ viewerError = Impossible de charger cette photo.
 region.UAE-AZ = Émirats arabes unis
 place.UAE-AZ-Abu_Dhabi = Abou Dabi
 note.UAE-AZ-Abu_Dhabi = L’Abu d’un Dhabi, ce n’est pas aussi un Dhabi ?
+
+filter.categories = Catégories
+filter.tech = Tech
+filter.governance = Gouvernance
+filter.advaita = Œuvres de l’Advaita
+filter.finance = Finance
+filter.sanskrit = Sanskrit
+filter.all = Tout
+filter.empty = Aucune entrée dans cette catégorie pour le moment.

@@ -1,6 +1,6 @@
 {% assign essays = site.essays | sort: "index_order" %}
 <ul class="essay-index">
   {% for essay in essays %}
-    <li><a href="{{ essay.url | relative_url }}" lang="en">{{ essay.title | escape }}</a></li>
+    <li data-categories="{{ essay.categories | join: ' ' | escape }}"><a href="{{ essay.url | relative_url }}" lang="en">{{ essay.title | escape }}</a></li>
   {% endfor %}
 </ul>

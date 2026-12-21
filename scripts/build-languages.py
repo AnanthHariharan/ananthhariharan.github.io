@@ -84,6 +84,11 @@ def render(source, page, lang, strings):
 
         html = re.sub(r'>([^<>]+)</a>', translate_link, html)
         html = translate_body(html, strings)
+        html = re.sub(
+            r'(data-filter-label="([^"]+)"[^>]*>)[^<]+',
+            lambda m: m[1] + escape(strings["filter." + m[2]]),
+            html,
+        )
         labels = {
             "Primary": "primary", "Social links": "social", "Ananth Hariharan, home": "homeLabel",
             "Explorer breadcrumb": "breadcrumb", "Interactive atlas": "atlas",

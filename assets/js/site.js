@@ -52,3 +52,26 @@ document.addEventListener('keydown', (event) => {
     menu.querySelector('summary').focus();
   });
 });
+
+for (const filter of document.querySelectorAll("[data-category-filter]")) {
+  const buttons = [...filter.querySelectorAll("[data-category]")];
+  const entries = [...filter.nextElementSibling.querySelectorAll("[data-categories]")];
+  const empty = filter.parentElement.querySelector(".category-empty");
+
+  function selectCategory(selected) {
+    const category = selected.dataset.category;
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button === selected));
+    }
+    for (const entry of entries) {
+      entry.hidden = category !== "all" && !entry.dataset.categories.split(/\s+/).includes(category);
+    }
+    empty.hidden = entries.some(entry => !entry.hidden);
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => selectCategory(button));
+  }
+  selectCategory(buttons[0]);
+  filter.hidden = false;
+}

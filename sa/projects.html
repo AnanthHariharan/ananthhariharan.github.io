@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=viewport-tools" />
-  <script src="../assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=category-filters" />
+  <script src="../assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -85,68 +85,78 @@
     <main class="cb-main">
       <p class="section-intro" data-i18n="projects.intro">नूतनविषयान् ज्ञातुं मम व्यक्तिगताः प्रयासाः। कदाचित् तैः स्वसमस्या अपि समाधातुं शक्नोमि। सर्वेषां स्रोतः सार्वजनिकम्, अतः यूयमपि तान् प्रयोक्तुं शक्नुथ।</p>
 
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">वर्गाः</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">प्रौद्योगिकी</button>
+          <button type="button" data-category="finance" aria-pressed="false" data-filter-label="finance">वित्तम्</button>
+          <button type="button" data-category="sanskrit" aria-pressed="false" data-filter-label="sanskrit">संस्कृतम्</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">सर्वम्</button>
+        </div>
+      </div>
       <div class="research-list">
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>Alaka</h2>
           <p data-i18n="projects.1.1">वित्तपत्राणां वित्तकोषलेखानां च प्रबन्धाय अभिकर्तृयुक्ता व्यक्तिगतवित्तप्रणाली। सदस्यताप्रबन्धः, निवेशानुकरणम्, Jev-द्वारा व्ययवर्गीकरणं चास्यां सन्ति। प्रत्यहं प्रयुञ्जे।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Alaka">GitHub</a> · <a href="https://alaka.hariharan.uk/">जालस्थलम्</a></p>
           <p class="research-topics" data-i18n="projects.1.topics">अभिकर्तॄणामाधारसंरचना · System One-प्रतिरूपाणि</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Threshold Ramping</h2>
           <p data-i18n="projects.2.1">गभीरस्तरेष्वल्पोपयोगिनः पदांशानपाकृत्य KV-स्मृतिसङ्कोचः। Llama, Qwen, Mistral इत्येतेषु परीक्षितः। यन्त्रशिक्षणप्रणालीपाठ्यक्रमस्य अन्तिमपरियोजना।</p>
           <p class="research-links"><a href="../Threshold_Ramping.pdf">शोधपत्रम्</a></p>
           <p class="research-topics" data-i18n="projects.2.topics">यन्त्रशिक्षणप्रणाल्यः · प्रतिरूपपरिष्कारः · तन्त्रिकाजालानि</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Febris</h2>
           <p data-i18n="projects.3.1">रोगनिदानं प्रायः सम्भावनामातृकया संवर्धितो निर्णयवृक्षः। संवादकार्यक्रमस्य प्रारूपमिदं Infermedica इत्यस्मात् सम्भावनामानानि गृह्णाति।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Febris">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.3.topics">चिकित्सायां कृत्रिमप्रज्ञा</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Trevi</h2>
           <p data-i18n="projects.4.1">अधिशिक्षणं (MAML) क्रमबद्धप्रबलनशिक्षणं च संयोज्य दीर्घक्रमकार्याणां शिक्षणविधिः। मानकपरीक्षणानि तथा व्यूहे क्रमबद्धस्थानप्राप्त्यै प्रशिक्षणमत्र विद्येते।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Trevi">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.4.topics">प्रबलनशिक्षणम् · दीर्घक्रमकार्याणि</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>RLStats</h2>
           <p data-i18n="projects.5.1">प्रबलनशिक्षणप्रयोगाणां सांख्यिकविश्लेषणाय Python-कार्यक्रमसङ्ग्रहः। अनिश्चिततायाः चित्रणं क्रमपरिवर्तनपरीक्षणानि चास्मिन् सन्ति।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/RLstats">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.5.topics">प्रबलनशिक्षणम्</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>TriDENT</h2>
           <p data-i18n="projects.6.1">कृत्रिमप्रज्ञासंवर्धितानां शिक्षणपरिवेशानामध्ययनं तेषां परिष्काराय प्रस्तावितो विधिश्च। मानवयन्त्रशिक्षणपाठ्यक्रमस्य अन्तिमपरियोजना।</p>
           <p class="research-links"><a href="https://arxiv.org/abs/2510.11755">शोधपत्रम्</a></p>
           <p class="research-topics" data-i18n="projects.6.topics">शिक्षणे कृत्रिमप्रज्ञा</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Toonify</h2>
           <p data-i18n="projects.7.1">SLIC-चित्रांशसमूहीकरणेन छायाचित्राणि प्राचीनशैल्याः व्यङ्ग्यचित्रेषु परिवर्तनम्। दत्तांशसंरचनापाठ्यक्रमस्य अन्तिमपरियोजना।</p>
           <p class="research-links"><a href="https://github.com/balaji-balachandran/Toonify">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.7.topics">दत्तांशसंरचनाः कलनविधयश्च</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>CLOVIS</h2>
           <p data-i18n="projects.8.1">पृथक्कृतानां रोगिणां कृते पाठाधारितः कार्यक्रमः। लक्षणसाम्यपरीक्षा, संवादयन्त्रम्, आभासी पादकन्दुकक्रीडा चास्मिन् सन्ति। CodeDay-स्पर्धायां प्रथमस्थानम्।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/CLOVIS">GitHub</a></p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>EdConnect</h2>
           <p data-i18n="projects.9.1">अटलाण्टा-प्रदेशे शिक्षाप्रवेशं वर्धयन्त्याः अलाभसंस्थायाः कृते API-आश्रितं जालस्थलं धनप्रेषणप्रणाली च। 48in48-स्पर्धायां द्वितीयस्थानम्।</p>
           <p class="research-links"><a href="https://edconnectnow.org">जालस्थलम्</a></p>
         </section>
       </div>
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>अस्मिन् वर्गे अधुना कापि प्रविष्टिर्नास्ति।</p>
     </main>
 
   </div>

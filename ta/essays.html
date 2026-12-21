@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=essay-index" />
-  <script src="../assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=category-filters" />
+  <script src="../assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -86,7 +86,17 @@
     <!-- Display:end -->
     <main class="cb-main">
       <p class="section-intro" data-i18n="essays.intro">செயற்கை நுண்ணறிவு, தத்துவம், ஆன்மிகம், என் ஆர்வத்தைத் தூண்டும் பிற விஷயங்கள் ஆகியவற்றைப் பற்றி எழுதுகிறேன்.</p>
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">வகைகள்</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">தொழில்நுட்பம்</button>
+          <button type="button" data-category="governance" aria-pressed="false" data-filter-label="governance">ஆட்சி</button>
+          <button type="button" data-category="advaita" aria-pressed="false" data-filter-label="advaita">அத்வைதப் படைப்புகள்</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">அனைத்தும்</button>
+        </div>
+      </div>
       {% include essay-index.html %}
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>இந்த வகையில் இன்னும் பதிவுகள் இல்லை.</p>
     </main>
 
   </div>

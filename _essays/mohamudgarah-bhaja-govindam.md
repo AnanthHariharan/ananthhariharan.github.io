@@ -1,6 +1,7 @@
 ---
 title: "Mohamudgarah (Bhaja Govindam)"
 index_order: 4
+categories: [advaita]
 ---
 
 *Bhaja Govindam*. The phrase translates literally to ‘Revere Govinda,’ an epithet of Krishna. Yet the word *Govinda&#x20;*&#x63;arries far greater depth than this simple rendering suggests. It is a compound of *go* and *vinda*: the former means ‘cow’ at its root but extends to encompass the senses and the Vedas; the latter means both ‘protector’ or ‘master’ and ‘knower’ or ‘the realised one.’ *Govinda* thus operates on two levels simultaneously – the manifest and the transcendent. On the former, it evokes Krishna in his physical form as protector of cows and master of the senses; on the latter, it points to the spiritual ultimate as knower of the Vedas and the fully realised.

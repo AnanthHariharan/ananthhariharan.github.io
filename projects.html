@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="./assets/css/classical.css" />
   <link rel="stylesheet" href="./assets/css/commonplace.css" />
   <link rel="stylesheet" href="./assets/css/sections.css" />
-  <link rel="stylesheet" href="./assets/css/site.css?v=viewport-tools" />
-  <script src="./assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=category-filters" />
+  <script src="./assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -85,68 +85,78 @@
     <main class="cb-main">
       <p class="section-intro" data-i18n="projects.intro">Unofficial endeavours to learn about stuff. Sometimes I use them to solve my own problems. They're all open-source so you can too.</p>
 
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">Categories</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">Tech</button>
+          <button type="button" data-category="finance" aria-pressed="false" data-filter-label="finance">Finance</button>
+          <button type="button" data-category="sanskrit" aria-pressed="false" data-filter-label="sanskrit">Sanskrit</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">All</button>
+        </div>
+      </div>
       <div class="research-list">
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>Alaka</h2>
           <p data-i18n="projects.1.1">Agentic personal finance platform across all your cards and bank accounts. Includes subscription management, investment simulation, and expense classification via Jev. I use this daily.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Alaka">GitHub</a> · <a href="https://alaka.hariharan.uk/">Website</a></p>
           <p class="research-topics" data-i18n="projects.1.topics">Agentic infra · System One models</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Threshold Ramping</h2>
           <p data-i18n="projects.2.1">KV cache compression via depth-aware pruning schedule. Aim is to create far more efficient models by pruning tokens in deeper layers, as neural networks are less reliant on them. Tested on Llama, Qwen, and Mistral models. Machine Learning Systems class capstone.</p>
           <p class="research-links"><a href="./Threshold_Ramping.pdf">Paper</a></p>
           <p class="research-topics" data-i18n="projects.2.topics">ML systems · Model optimisation · Neural networks</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Febris</h2>
           <p data-i18n="projects.3.1">Medical diagnosis is essentially a decision tree enhanced by a probability matrix. Simple proof-of-concept chatbot using Infermedica for the probabilities.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Febris">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.3.topics">Healthcare AI</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Trevi</h2>
           <p data-i18n="projects.4.1">Long-horizon task learning technique for RL via fusion of meta-learning (MAML) and hierarchical RL. Includes reference benchmarks and trained on completing checkpoints in a maze.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Trevi">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.4.topics">Reinforcement learning · Long-horizon tasks</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>RLStats</h2>
           <p data-i18n="projects.5.1">Python package for rigorous statistical analysis of RL experiments. Includes confidence visualisation and permutation testing for RL algorithms.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/RLstats">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.5.topics">Reinforcement learning</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>TriDENT</h2>
           <p data-i18n="projects.6.1">Case study on AI-enhanced learning environments with novel proposed framework for optimisation. Machine &amp; Human Learning class capstone.</p>
           <p class="research-links"><a href="https://arxiv.org/abs/2510.11755">Paper</a></p>
           <p class="research-topics" data-i18n="projects.6.topics">AI for learning</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Toonify</h2>
           <p data-i18n="projects.7.1">Image segmentation using SLIC superpixeling to turn photographs into retro-style cartoons. Data Structures class capstone.</p>
           <p class="research-links"><a href="https://github.com/balaji-balachandran/Toonify">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.7.topics">Data structures &amp; algorithms</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>CLOVIS</h2>
           <p data-i18n="projects.8.1">Text-based app for quarantined patients with symptom matching, a chatbot, and a virtual football game simulator. First place at CodeDay.</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/CLOVIS">GitHub</a></p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>EdConnect</h2>
           <p data-i18n="projects.9.1">API-driven web and payment interface for an Atlanta-area educational access nonprofit. Second place at 48in48.</p>
           <p class="research-links"><a href="https://edconnectnow.org">Website</a></p>
         </section>
       </div>
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>No entries in this category yet.</p>
     </main>
 
   </div>

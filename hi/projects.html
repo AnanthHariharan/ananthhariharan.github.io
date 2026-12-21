@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="../assets/css/classical.css" />
   <link rel="stylesheet" href="../assets/css/commonplace.css" />
   <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=viewport-tools" />
-  <script src="../assets/js/site.js?v=languages" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=category-filters" />
+  <script src="../assets/js/site.js?v=category-filters" defer></script>
 </head>
 
 <body>
@@ -85,68 +85,78 @@
     <main class="cb-main">
       <p class="section-intro" data-i18n="projects.intro">नई चीज़ें सीखने की मेरी निजी कोशिशें। कभी-कभी इनसे अपनी समस्याएँ भी हल करता हूँ। इन सबका कोड खुला है, इसलिए आप भी इन्हें इस्तेमाल कर सकते हैं।</p>
 
+      <div class="category-filter" data-category-filter hidden>
+        <div role="group" aria-labelledby="category-label">
+          <span id="category-label" hidden data-filter-label="categories">श्रेणियाँ</span>
+          <button type="button" data-category="tech" aria-pressed="true" data-filter-label="tech">तकनीक</button>
+          <button type="button" data-category="finance" aria-pressed="false" data-filter-label="finance">वित्त</button>
+          <button type="button" data-category="sanskrit" aria-pressed="false" data-filter-label="sanskrit">संस्कृत</button>
+          <button type="button" data-category="all" aria-pressed="false" data-filter-label="all">सभी</button>
+        </div>
+      </div>
       <div class="research-list">
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>Alaka</h2>
           <p data-i18n="projects.1.1">सभी कार्डों और बैंक खातों के लिए एजेंट-आधारित निजी वित्त मंच। इसमें सदस्यता प्रबंधन, निवेश का अनुकरण और Jev से खर्चों का वर्गीकरण है। मैं इसे रोज़ इस्तेमाल करता हूँ।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Alaka">GitHub</a> · <a href="https://alaka.hariharan.uk/">वेबसाइट</a></p>
           <p class="research-topics" data-i18n="projects.1.topics">एजेंटों की आधारभूत संरचना · सिस्टम वन मॉडल</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Threshold Ramping</h2>
           <p data-i18n="projects.2.1">गहरी परतों में कम ज़रूरी टोकन हटाकर KV कैश को छोटा करना। Llama, Qwen और Mistral पर परीक्षण किया। मशीन लर्निंग सिस्टम्स पाठ्यक्रम की अंतिम परियोजना।</p>
           <p class="research-links"><a href="../Threshold_Ramping.pdf">शोधपत्र</a></p>
           <p class="research-topics" data-i18n="projects.2.topics">मशीन लर्निंग प्रणालियाँ · मॉडल अनुकूलन · तंत्रिका नेटवर्क</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Febris</h2>
           <p data-i18n="projects.3.1">चिकित्सीय निदान को मोटे तौर पर प्रायिकता मैट्रिक्स से संवर्धित निर्णय-वृक्ष समझ सकते हैं। यह छोटा चैटबॉट Infermedica से प्रायिकताएँ लेता है।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Febris">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.3.topics">स्वास्थ्य में AI</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Trevi</h2>
           <p data-i18n="projects.4.1">मेटा-लर्निंग (MAML) और पदानुक्रमित प्रबलन अधिगम को मिलाकर लंबे क्रम वाले कार्य सीखने की विधि। इसमें मानक परीक्षण और भूलभुलैया के पड़ाव पार करने का प्रशिक्षण शामिल है।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/Trevi">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.4.topics">प्रबलन अधिगम · लंबे क्रम वाले कार्य</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>RLStats</h2>
           <p data-i18n="projects.5.1">प्रबलन अधिगम के प्रयोगों का सांख्यिकीय विश्लेषण करने की Python लाइब्रेरी। इसमें अनिश्चितता का दृश्यांकन और क्रमचय परीक्षण शामिल हैं।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/RLstats">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.5.topics">प्रबलन अधिगम</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>TriDENT</h2>
           <p data-i18n="projects.6.1">AI-सहायित शिक्षण परिवेश का अध्ययन और उसे बेहतर बनाने की प्रस्तावित विधि। मानव और मशीन अधिगम पाठ्यक्रम की अंतिम परियोजना।</p>
           <p class="research-links"><a href="https://arxiv.org/abs/2510.11755">शोधपत्र</a></p>
           <p class="research-topics" data-i18n="projects.6.topics">शिक्षा के लिए AI</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>Toonify</h2>
           <p data-i18n="projects.7.1">SLIC सुपरपिक्सेल से तस्वीरों को पुराने अंदाज़ के कार्टून में बदलने का प्रयोग। डेटा संरचना पाठ्यक्रम की अंतिम परियोजना।</p>
           <p class="research-links"><a href="https://github.com/balaji-balachandran/Toonify">GitHub</a></p>
           <p class="research-topics" data-i18n="projects.7.topics">डेटा संरचनाएँ और एल्गोरिदम</p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech">
           <h2>CLOVIS</h2>
           <p data-i18n="projects.8.1">पृथकवास में रह रहे रोगियों के लिए टेक्स्ट ऐप, जिसमें लक्षणों का मिलान, चैटबॉट और आभासी फ़ुटबॉल खेल था। CodeDay में पहला स्थान।</p>
           <p class="research-links"><a href="https://github.com/AnanthHariharan/CLOVIS">GitHub</a></p>
         </section>
 
-        <section class="research-entry">
+        <section class="research-entry" data-categories="tech finance">
           <h2>EdConnect</h2>
           <p data-i18n="projects.9.1">अटलांटा क्षेत्र में शिक्षा की पहुँच बढ़ाने वाली एक गैर-लाभकारी संस्था के लिए API-आधारित वेबसाइट और भुगतान इंटरफ़ेस। 48in48 में दूसरा स्थान।</p>
           <p class="research-links"><a href="https://edconnectnow.org">वेबसाइट</a></p>
         </section>
       </div>
+      <p class="category-empty" data-filter-label="empty" role="status" hidden>इस श्रेणी में अभी कोई प्रविष्टि नहीं है।</p>
     </main>
 
   </div>

@@ -1,6 +1,7 @@
 ---
 title: "On Monarchy"
 index_order: 3
+categories: [governance]
 ---
 
 I find that society often mistakes democracy for an intrinsic virtue. Popular representation ought to be a means to a greater end rather than an goal itself. That higher calling must be the welfare of all a nation’s people. Reason would suggest that, in all matters of governance, the collective judgement of a people is the means by which this objective is reached. Human nature, however, resists designs of pure reason.
